@@ -1,0 +1,935 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Collab Staff Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky brand bar + role switch, then a single column of program "lanes" (Renewal = orange, Showing = blue),
+   each lane = animated flow + facts + its own Q&A box; reference lists (receive / act / don't) are filterable by person. */
+:root{
+  --bg:#F1F4F8; --panel:#FFFFFF; --panel2:#F8FAFC; --ink:#0F2035; --sub:#4B5A6B; --muted:#7D8B9B; --line:#D8E0E8;
+  --orange:#F0572B; --orange2:#FF804D; --blue:#2F67F6; --teal:#20C9B7; --green:#19B98A; --amber:#E39A2D; --red:#D9433A;
+  --orange-soft:#FFE9E0; --blue-soft:#E6EEFF; --teal-soft:#DDF7F3; --amber-soft:#FFF1DC; --red-soft:#FDE6E4;
+  --shadow:0 10px 30px rgba(15,32,53,.08);
+  --f-display:Poppins,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-body:Poppins,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1420; --panel:#122033; --panel2:#0F1B2B; --ink:#E9EFF6; --sub:#A9B7C7; --muted:#7F90A3; --line:#24384F;
+  --orange:#FF6A3D; --orange2:#FF8F5E; --blue:#5B8BFF; --teal:#2FD8C6; --green:#39CF9E; --amber:#F2B04B; --red:#F06A60;
+  --orange-soft:#3A2016; --blue-soft:#18264A; --teal-soft:#123632; --amber-soft:#3A2C12; --red-soft:#3D1A18;
+  --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1420; --panel:#122033; --panel2:#0F1B2B; --ink:#E9EFF6; --sub:#A9B7C7; --muted:#7F90A3; --line:#24384F;
+  --orange:#FF6A3D; --orange2:#FF8F5E; --blue:#5B8BFF; --teal:#2FD8C6; --green:#39CF9E; --amber:#F2B04B; --red:#F06A60;
+  --orange-soft:#3A2016; --blue-soft:#18264A; --teal-soft:#123632; --amber-soft:#3A2C12; --red-soft:#3D1A18;
+  --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.brand small{display:block;font-size:.7rem;font-weight:500;color:var(--sub);letter-spacing:.02em}
+.mark{width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#2D6BF7 3%,#18CDB8 96%);box-shadow:0 7px 18px rgba(47,103,246,.22);position:relative;overflow:hidden;animation:float 3.4s ease-in-out infinite}
+.mark::after{content:"";position:absolute;inset:-70%;background:linear-gradient(110deg,transparent 39%,rgba(255,255,255,.42) 50%,transparent 61%);transform:translateX(-55%) rotate(8deg);animation:shimmer 4.2s ease-in-out infinite}
+.mark svg{width:21px;height:21px;position:relative;z-index:1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes shimmer{0%,55%{transform:translateX(-55%) rotate(8deg)}100%{transform:translateX(55%) rotate(8deg)}}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel2)}
+.seg button{border:0;background:transparent;color:var(--sub);padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--sub);font-size:.84rem;font-weight:500;padding:6px 12px;border-radius:999px}
+.nav a:hover{background:var(--panel2);color:var(--ink)}
+
+/* ---------- role bar ---------- */
+.rolebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-block:14px}
+.rolebar .lab{font-size:.78rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--panel)}
+.rolehint{font-size:.84rem;color:var(--sub);width:100%;min-height:1.3em}
+
+/* ---------- hero ---------- */
+.hero{padding-block:22px 34px}
+.herogrid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}
+.eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--orange)}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:800;letter-spacing:-.03em;margin:.35em 0 .4em}
+.grad{background:linear-gradient(100deg,var(--orange),var(--blue) 60%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);font-size:1.02rem;max-width:60ch}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.cast div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cast b{display:block;font-size:.92rem}
+.cast span{font-size:.8rem;color:var(--sub);line-height:1.45;display:block}
+.sysmap{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:10px;min-width:0}
+.sysmap svg{width:100%;height:auto;display:block}
+.sysmap text{font-family:var(--f-body)}
+
+/* ---------- sections ---------- */
+section{padding-block:30px;scroll-margin-top:120px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sechead p{color:var(--sub);max-width:70ch;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag.ren{background:var(--orange-soft);color:var(--orange)}
+.tag.show{background:var(--blue-soft);color:var(--blue)}
+.tag.fin{background:var(--teal-soft);color:var(--teal)}
+.tag.both{background:var(--panel2);color:var(--sub);border:1px solid var(--line)}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.lane+.lane{margin-top:18px}
+
+/* flow stepper */
+.flow{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:8px 0 18px;overflow-x:auto;padding:6px 2px 4px}
+.flow .rail{position:absolute;left:28px;right:28px;top:31px;height:3px;border-radius:3px;background:var(--line)}
+.flow .rail i{position:absolute;inset:0;border-radius:3px;transform-origin:left;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(var(--p,0));transition:transform .6s ease}
+.flow .runner{position:absolute;top:26px;width:13px;height:13px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 5px color-mix(in srgb,var(--c1) 22%,transparent);left:calc(28px + (100% - 56px) * var(--p,0) - 6px);transition:left .6s ease}
+.step{position:relative;z-index:1;border:0;background:none;text-align:center;color:var(--ink);padding:0 2px;min-width:92px}
+.step .n{width:44px;height:44px;margin:0 auto 8px;border-radius:14px;display:grid;place-items:center;background:var(--panel);border:2px solid var(--line);font-weight:700;font-family:var(--f-display);transition:all .3s}
+.step .n svg{width:22px;height:22px}
+.step .t{font-size:.8rem;font-weight:600;line-height:1.3;display:block}
+.step .w{font-size:.72rem;color:var(--muted);display:block}
+.step[aria-current="true"] .n{border-color:var(--c1);background:var(--c1);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px color-mix(in srgb,var(--c1) 35%,transparent)}
+.stepdetail{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:150px}
+.stepdetail h3{margin-bottom:6px}
+.stepdetail ul{margin:8px 0 0;padding-left:18px;color:var(--sub)}
+.stepdetail li{margin:3px 0}
+.who{display:flex;flex-direction:column;gap:8px}
+.who .lab{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini span{font-size:.76rem;border-radius:999px;padding:3px 9px;background:var(--panel);border:1px solid var(--line)}
+.mini span.me{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.flowctl{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--sub)}
+.flowctl button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:.8rem}
+
+/* renewal windows */
+.windows{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin-top:8px}
+.win{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bar{height:120px;display:flex;align-items:flex-end;background:var(--panel2);border-radius:12px;border:1px solid var(--line);overflow:hidden;position:relative}
+.bar i{display:block;width:100%;height:var(--h);background:linear-gradient(180deg,var(--orange2),var(--orange));border-radius:10px 10px 0 0;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.bar b{position:absolute;top:8px;left:0;right:0;text-align:center;font-family:var(--f-display);font-size:1.05rem}
+.win.now .bar{outline:2px solid var(--blue);outline-offset:2px}
+.win .wl{font-size:.76rem;font-weight:600}
+.win .wd{font-size:.72rem;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.35}
+.win .wr{font-size:.74rem;color:var(--teal);font-weight:600}
+.nowpill{font-size:.68rem;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:1px 7px;align-self:flex-start}
+@keyframes grow{from{height:0}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel2)}
+.fact b{display:block;font-size:.88rem;margin-bottom:2px}
+.fact span{font-size:.82rem;color:var(--sub);line-height:1.45;display:block}
+
+/* change cards (Discord bubbles) */
+.changes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.chg{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel2);min-width:0}
+.chg h3{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.chg .who2{font-size:.76rem;color:var(--muted);margin-bottom:8px}
+.msg{display:flex;gap:9px;margin-top:8px;align-items:flex-start}
+.ava{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff}
+.bub{background:var(--panel);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:.82rem;min-width:0;overflow-wrap:anywhere}
+.bub code{font-family:var(--f-mono);font-size:.78rem;background:var(--blue-soft);color:var(--blue);padding:1px 4px;border-radius:4px}
+.bub.atria{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.chg .rule{font-size:.78rem;color:var(--sub);margin-top:8px}
+.typing{display:inline-flex;gap:3px;margin-left:4px}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* lists */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:12px;padding:8px 13px;font-size:.84rem;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.tabs button .ct{font-size:.72rem;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.tabs button[aria-selected="true"] .ct{background:transparent;color:var(--panel);border-color:color-mix(in srgb,var(--panel) 40%,transparent)}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:opacity .25s,transform .25s}
+.item .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.item .ic svg{width:19px;height:19px}
+.item .ic.ren{background:var(--orange-soft);color:var(--orange)}
+.item .ic.show{background:var(--blue-soft);color:var(--blue)}
+.item .ic.fin{background:var(--teal-soft);color:var(--teal)}
+.item .ic.both{background:var(--panel2);color:var(--sub)}
+.item h3{font-size:.95rem}
+.item .meta{font-size:.78rem;color:var(--muted);margin-top:2px}
+.item .desc{font-size:.86rem;color:var(--sub);margin-top:5px}
+.item .ex{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .ex code{font-family:var(--f-mono);font-size:.8rem;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:8px;padding:3px 9px;font-size:.74rem}
+.people{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:180px}
+.people span{font-size:.7rem;border-radius:999px;padding:2px 8px;background:var(--panel2);border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.people span.hit{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.dim{opacity:.32}
+.item.dim:hover{opacity:.75}
+.item.mine{border-color:var(--ink);box-shadow:var(--shadow)}
+.donts .item{grid-template-columns:auto 1fr auto}
+.donts .ic{background:var(--red-soft);color:var(--red)}
+.donts .why{font-size:.84rem;color:var(--sub);margin-top:4px}
+.donts .instead{font-size:.84rem;margin-top:6px;color:var(--ink)}
+.donts .instead b{color:var(--green)}
+.empty{color:var(--muted);font-size:.88rem;padding:10px 2px}
+
+/* Q&A */
+.qa{margin-top:18px;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:18px;padding:16px;background:color-mix(in srgb,var(--blue-soft) 45%,var(--panel))}
+.qa h3{display:flex;align-items:center;gap:8px}
+.qa .sub{font-size:.82rem;color:var(--sub);margin:3px 0 10px}
+.qaform{display:grid;grid-template-columns:1fr auto;gap:8px}
+.qaform textarea{grid-column:1/-1;width:100%;min-height:64px;resize:vertical;font:inherit;font-size:.9rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qarow{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qarow label{font-size:.78rem;color:var(--sub)}
+.qarow select{font:inherit;font-size:.84rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.ask{margin-left:auto;border:0;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-weight:600;border-radius:999px;padding:8px 18px;font-size:.88rem}
+.ask:disabled{opacity:.5;cursor:default}
+.qanote{font-size:.78rem;color:var(--muted);grid-column:1/-1;min-height:1.2em}
+.qalist{display:grid;gap:10px;margin-top:12px}
+.qitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.qitem .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.qitem .qq{font-weight:600;font-size:.92rem;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+.qitem .ans{margin-top:8px;font-size:.86rem;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--teal);padding-left:10px}
+.qitem .ans.atria{border-left-color:var(--orange);color:var(--ink)}
+.qitem .al{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.ty{font-size:.68rem;font-weight:700;border-radius:999px;padding:1px 8px;text-transform:uppercase;letter-spacing:.05em}
+.ty.question{background:var(--blue-soft);color:var(--blue)}
+.ty.issue{background:var(--amber-soft);color:var(--amber)}
+.ty.idea{background:var(--teal-soft);color:var(--teal)}
+.more{border:0;background:none;color:var(--blue);font-size:.82rem;padding:4px 0}
+.qafilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+
+footer{padding-block:28px 40px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:20px}
+
+@media (max-width:860px){
+  .herogrid,.stepdetail{grid-template-columns:1fr}
+  .changes{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .windows{grid-template-columns:repeat(3,1fr)}
+  .cast{grid-template-columns:1fr}
+  .item{grid-template-columns:auto 1fr}
+  .people{grid-column:1/-1;justify-content:flex-start;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 5l8 6.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V19h12v-8.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="2" fill="#fff"/></svg></span><span>askdwell<small data-t="brandsub"></small></span></a>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true">EN</button><button id="lang-zh" aria-pressed="false">中文</button></div>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="rolebar" id="rolebar"><span class="lab" data-t="showme"></span></div>
+    <div class="rolehint wrap" id="rolehint" style="padding:0"></div>
+  </div>
+
+  <div class="wrap hero">
+    <div class="herogrid">
+      <div>
+        <span class="eyebrow" data-t="heroEyebrow"></span>
+        <h1 data-t="heroTitle" data-html></h1>
+        <p class="lead" data-t="heroLead"></p>
+        <div class="cast">
+          <div><b data-t="castAtria"></b><span data-t="castAtriaD"></span></div>
+          <div><b data-t="castBot"></b><span data-t="castBotD"></span></div>
+          <div><b data-t="castYou"></b><span data-t="castYouD"></span></div>
+        </div>
+      </div>
+      <div class="sysmap" aria-label="How the pieces connect">
+        <svg viewBox="0 0 520 380" role="img" id="sys">
+          <defs>
+            <path id="p1" d="M95 80 C170 80 190 190 250 190"/>
+            <path id="p2" d="M95 300 C170 300 190 190 250 190"/>
+            <path id="p3" d="M290 190 C350 190 360 70 420 70"/>
+            <path id="p4" d="M290 190 C350 190 360 160 420 160"/>
+            <path id="p5" d="M290 190 C350 190 360 250 420 250"/>
+            <path id="p6" d="M290 190 C350 190 360 335 420 335"/>
+          </defs>
+          <g fill="none" stroke="var(--line)" stroke-width="2.5">
+            <use href="#p1"/><use href="#p2"/><use href="#p3"/><use href="#p4"/><use href="#p5"/><use href="#p6"/>
+          </g>
+          <g>
+            <circle r="5" fill="var(--orange)"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+            <circle r="5" fill="var(--blue)"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+            <circle r="4.5" fill="var(--orange)"><animateMotion dur="2.8s" begin=".4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+            <circle r="4.5" fill="var(--blue)"><animateMotion dur="2.8s" begin="1.2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+            <circle r="4.5" fill="var(--teal)"><animateMotion dur="2.8s" begin="2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+            <circle r="4.5" fill="var(--blue)"><animateMotion dur="2.8s" begin=".8s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+          </g>
+          <g font-size="12.5" font-weight="600" fill="var(--ink)">
+            <rect x="14" y="52" width="122" height="56" rx="14" fill="var(--orange-soft)"/>
+            <text x="75" y="76" text-anchor="middle" fill="var(--orange)" id="s-ren1"></text>
+            <text x="75" y="94" text-anchor="middle" font-weight="400" font-size="11" fill="var(--sub)" id="s-ren2"></text>
+            <rect x="14" y="272" width="122" height="56" rx="14" fill="var(--blue-soft)"/>
+            <text x="75" y="296" text-anchor="middle" fill="var(--blue)" id="s-show1"></text>
+            <text x="75" y="314" text-anchor="middle" font-weight="400" font-size="11" fill="var(--sub)" id="s-show2"></text>
+            <circle cx="270" cy="190" r="40" fill="url(#gg)"/>
+            <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D6BF7"/><stop offset="1" stop-color="#18CDB8"/></linearGradient></defs>
+            <path d="M256 190 270 178l14 12M259 188v14h22v-14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="270" y="248" text-anchor="middle" id="s-atria"></text>
+            <g font-size="12">
+              <rect x="400" y="48" width="112" height="44" rx="12" fill="var(--panel2)" stroke="var(--line)"/><text x="456" y="75" text-anchor="middle" id="s-o1"></text>
+              <rect x="400" y="138" width="112" height="44" rx="12" fill="var(--panel2)" stroke="var(--line)"/><text x="456" y="165" text-anchor="middle" id="s-o2"></text>
+              <rect x="400" y="228" width="112" height="44" rx="12" fill="var(--panel2)" stroke="var(--line)"/><text x="456" y="255" text-anchor="middle" id="s-o3"></text>
+              <rect x="400" y="313" width="112" height="44" rx="12" fill="var(--panel2)" stroke="var(--line)"/><text x="456" y="340" text-anchor="middle" id="s-o4"></text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Renewal -->
+  <section id="renewal"><div class="wrap">
+    <div class="sechead"><div><span class="tag ren" data-t="renTag"></span><h2 data-t="renTitle"></h2><p data-t="renIntro"></p></div></div>
+    <div class="lane">
+      <h3 data-t="winTitle"></h3>
+      <p style="color:var(--sub);font-size:.88rem;margin-top:4px" data-t="winSub"></p>
+      <div class="windows" id="windows"></div>
+      <div class="facts" id="renfacts"></div>
+    </div>
+    <div class="lane" style="--c1:var(--orange);--c2:var(--orange2)">
+      <h3 data-t="renFlowTitle"></h3>
+      <div class="flow" id="renflow"></div>
+      <div class="stepdetail" id="rendetail"></div>
+      <div class="flowctl"><button data-play="ren" data-t="pause"></button><span data-t="flowhint"></span></div>
+      <div class="qa" data-qa="renewal"></div>
+    </div>
+  </div></section>
+
+  <!-- Showing -->
+  <section id="showing"><div class="wrap">
+    <div class="sechead"><div><span class="tag show" data-t="showTag"></span><h2 data-t="showTitle"></h2><p data-t="showIntro"></p></div></div>
+    <div class="lane" style="--c1:var(--blue);--c2:var(--teal)">
+      <h3 data-t="showFlowTitle"></h3>
+      <div class="flow" id="showflow"></div>
+      <div class="stepdetail" id="showdetail"></div>
+      <div class="flowctl"><button data-play="show" data-t="pause"></button><span data-t="flowhint"></span></div>
+      <div class="facts" id="showfacts"></div>
+    </div>
+    <div class="lane">
+      <h3 data-t="chgTitle"></h3>
+      <p style="color:var(--sub);font-size:.88rem;margin-top:4px" data-t="chgSub"></p>
+      <div class="changes" id="changes"></div>
+      <div class="qa" data-qa="showing"></div>
+    </div>
+  </div></section>
+
+  <!-- Receive -->
+  <section id="receive"><div class="wrap">
+    <div class="sechead"><div><span class="tag both" data-t="listTag"></span><h2 data-t="recTitle"></h2><p data-t="recIntro"></p></div></div>
+    <div class="tabs" role="tablist" id="rectabs"></div>
+    <div class="items" id="recitems"></div>
+    <div class="qa" data-qa="receive"></div>
+  </div></section>
+
+  <!-- Actions -->
+  <section id="actions"><div class="wrap">
+    <div class="sechead"><div><span class="tag both" data-t="listTag"></span><h2 data-t="actTitle"></h2><p data-t="actIntro"></p></div></div>
+    <div class="tabs" role="tablist" id="acttabs"></div>
+    <div class="items" id="actitems"></div>
+    <div class="qa" data-qa="actions"></div>
+  </div></section>
+
+  <!-- Don'ts -->
+  <section id="donts"><div class="wrap">
+    <div class="sechead"><div><span class="tag both" data-t="listTag"></span><h2 data-t="dontTitle"></h2><p data-t="dontIntro"></p></div></div>
+    <div class="items donts" id="dontitems"></div>
+    <div class="qa" data-qa="donts"></div>
+  </div></section>
+
+  <!-- Q&A log -->
+  <section id="log"><div class="wrap">
+    <div class="sechead"><div><span class="tag both">Q&amp;A</span><h2 data-t="logTitle"></h2><p data-t="logIntro"></p></div></div>
+    <div class="qafilter" id="logfilter"></div>
+    <div class="qalist" id="loglist"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap" data-t="footer"></div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ================= text ================= */
+const T={
+ brandsub:{en:"Collab staff guide",zh:"Collab 员工指南"},
+ showme:{en:"Show me my part",zh:"只看我的部分"},
+ all:{en:"Everyone",zh:"全部"},
+ heroEyebrow:{en:"Early Renewal Program 2027 · Showing Management 2027",zh:"2027 提前续约计划 · 2027 带看管理"},
+ heroTitle:{en:'Two programs, one <span class="grad">AI team</span>. Here is your part.',zh:'两个项目，一支 <span class="grad">AI 团队</span>。这里是你的部分。'},
+ heroLead:{en:"Atria and PeisorealtyBot run the repetitive work: renewal emails, forms, leases, bookings, tenant notices and group texts. You approve, sign, decide the exceptions and keep things moving in the unit's Discord thread. Pick your name above to highlight what you get and what you can do.",
+          zh:"Atria 和 PeisorealtyBot 负责重复的工作：续约邮件、表单、租约、预约、给现租户的通知和群短信。你负责批准、签字、决定例外情况，并在单元的 Discord thread 里推进。点上面你的名字，高亮你会收到的和你能做的。"},
+ castAtria:{en:"Atria (AI assistant)",zh:"Atria（AI 助理）"},
+ castAtriaD:{en:"Emails from atria.collab@ and leasing@, the tracker and scheduling sheet, Calendly, Buildium renewals, Discord posts.",zh:"从 atria.collab@ 和 leasing@ 发邮件，维护追踪表和排期表、Calendly、Buildium 续约，在 Discord 发帖。"},
+ castBot:{en:"PeisorealtyBot (AskDwell texts)",zh:"PeisorealtyBot（AskDwell 短信）"},
+ castBotD:{en:"Texts and calls on +1 (934) 203-9990: booking group texts, reminders, follow-ups, cancel and move notices.",zh:"用 +1 (934) 203-9990 发短信、接电话：预约群短信、提醒、跟进、取消和改期通知。"},
+ castYou:{en:"You (Collab staff)",zh:"你（Collab 员工）"},
+ castYouD:{en:"Approve, sign, answer Atria's questions, post changes in the unit thread, step in when something is unusual.",zh:"批准、签字、回答 Atria 的问题，在单元 thread 里发改动，遇到特殊情况时介入。"},
+ s_ren1:{en:"Early Renewal",zh:"提前续约"}, s_ren2:{en:"forms · leases · credits",zh:"表单 · 租约 · 返现"},
+ s_show1:{en:"Showings",zh:"带看"}, s_show2:{en:"Calendly bookings",zh:"Calendly 预约"},
+ s_atria:{en:"Atria + PeisorealtyBot",zh:"Atria + PeisorealtyBot"},
+ s_o1:{en:"Email",zh:"邮件"}, s_o2:{en:"Discord threads",zh:"Discord thread"}, s_o3:{en:"Sheets & Buildium",zh:"表格和 Buildium"}, s_o4:{en:"Group texts",zh:"群短信"},
+ renTag:{en:"Early Renewal Program",zh:"提前续约计划"},
+ renTitle:{en:"Early Bird Renewal 2027 (Berkeley)",zh:"2027 Early Bird 提前续约（Berkeley）"},
+ renIntro:{en:"For one-year leases ending 5/31, 6/30 and 7/31/2027 (78 units, 165 tenants). Each tenant tells us with the renewal form; the earlier the form, the bigger the reward. Not covered: 33 Mine, Buttonwood, BMR, Shelter Plus Care, month-to-month.",
+          zh:"适用于 2027 年 5/31、6/30、7/31 到期的一年租约（78 个单元，165 位租户）。每位租户通过续约表单告诉我们决定；越早提交，奖励越高。不包括：33 Mine、Buttonwood、BMR、Shelter Plus Care、按月租约。"},
+ winTitle:{en:"Reward windows: the form's submission time decides the window",zh:"奖励时段：以表单提交时间决定所在时段"},
+ winSub:{en:"Renewal credit = multiple of one month's 2027 renewal rent, for the whole unit. Non-renewal reward = per unit, only when every tenant is not renewing.",zh:"续约返现 = 2027 续约月租的倍数，按整个单元计算。不续约奖励 = 按单元计算，只有所有租户都不续约时才有。"},
+ renFlowTitle:{en:"How a renewal moves (click a step)",zh:"续约流程（点击步骤查看）"},
+ showTag:{en:"Showing Management",zh:"带看管理"},
+ showTitle:{en:"Showing Management 2027",zh:"2027 带看管理"},
+ showIntro:{en:"Every showing is booked by the prospect on the website (In-person Tour → Calendly). Atria records it, tells the tenants and the host; PeisorealtyBot runs the group text. Every booking, change and cancellation also shows up in the unit's thread in #leasing-management.",
+           zh:"所有带看都由预约人在网站上自己预约（In-person Tour → Calendly）。Atria 记录预约、通知现租户和带看人；PeisorealtyBot 负责群短信。每一个预约、改动和取消也都会出现在 #leasing-management 里该单元的 thread。"},
+ showFlowTitle:{en:"From booking to follow-up (click a step)",zh:"从预约到跟进（点击步骤查看）"},
+ chgTitle:{en:"Changing a showing: post in the unit thread",zh:"修改带看：在单元 thread 里发帖"},
+ chgSub:{en:"Michael, Miranda and Qian can @mention Atria in the unit's thread. Atria replies with what it did, or asks if the post is unclear. Nothing changes from an email or a group text.",zh:"Michael、Miranda 和 Qian 可以在单元 thread 里 @Atria。Atria 会回复做了什么；帖子不清楚时会追问。邮件或群短信里说的不会产生改动。"},
+ listTag:{en:"Reference",zh:"参考"},
+ recTitle:{en:"What you will receive",zh:"你会收到什么"},
+ recIntro:{en:"Every email, Discord post and text message the two programs send to staff. Pick your name at the top to highlight yours.",zh:"两个项目发给员工的所有邮件、Discord 帖子和短信。点顶部你的名字，高亮你的部分。"},
+ actTitle:{en:"What you can do, and where",zh:"你能做什么，在哪里做"},
+ actIntro:{en:"The actions Atria listens for, with the exact wording that works. Use the copy button and fill in the details.",zh:"Atria 会响应的操作，以及可用的写法。点复制，填上具体内容即可。"},
+ dontTitle:{en:"What not to do",zh:"不要做的事"},
+ dontIntro:{en:"These break a rule, skip a record, or make Atria and the sheets disagree. Each one says what to do instead.",zh:"这些会违反规则、漏记记录，或让 Atria 和表格对不上。每条都写了应该怎么做。"},
+ logTitle:{en:"All questions and ideas",zh:"所有提问和建议"},
+ logIntro:{en:"Every question asked on this page, newest first. Atria reviews them, posts a confirmed answer and tags each one: a question, something to improve in the current programs, or an idea for something new.",zh:"本页所有提问，最新的在前。Atria 会逐条查看，补充确认后的答复，并标记类型：一般提问、现有项目需要改进的地方，或新产品的想法。"},
+ footer:{en:"Internal to Collab. Built by Atria Collab from the Showing Management runbook, the Early Renewal Program runbook and the bilingual workflow doc, as of 11/28/2026. Questions asked here are saved with the asker's name.",zh:"仅限 Collab 内部。由 Atria Collab 依据带看管理 runbook、提前续约计划 runbook 和中英文流程文档整理，截至 2026-11-28。本页的提问会连同提问人姓名一起保存。"},
+ pause:{en:"Pause",zh:"暂停"}, play:{en:"Play",zh:"播放"},
+ flowhint:{en:"The steps play by themselves; click any step to stop on it.",zh:"步骤会自动播放；点击任一步骤即停在那一步。"},
+ who:{en:"Who is involved",zh:"涉及的人"}, when:{en:"When",zh:"时间"},
+ copy:{en:"Copy",zh:"复制"}, copied:{en:"Copied",zh:"已复制"},
+ instead:{en:"Instead:",zh:"应该："},
+ nowpill:{en:"now",zh:"当前"},
+ qaTitle:{en:"Ask about this section",zh:"对这一部分提问"},
+ qaSub:{en:"You get an answer right away from this guide. Atria also reads every question and follows up with a confirmed answer.",zh:"马上会根据本指南给出回答。Atria 也会阅读每个提问，并补充确认后的答复。"},
+ qaPh:{en:"e.g. Who signs the renewal lease first?",zh:"例如：续约租约谁先签？"},
+ asking:{en:"Asking as",zh:"提问人"},
+ type:{en:"Type",zh:"类型"},
+ t_question:{en:"Question",zh:"提问"}, t_issue:{en:"Something isn't working",zh:"有问题 / 需改进"}, t_idea:{en:"Idea for something new",zh:"新想法"},
+ askBtn:{en:"Ask",zh:"提问"},
+ pickName:{en:"Pick your name first.",zh:"请先选择你的名字。"},
+ thinking:{en:"Thinking…",zh:"思考中…"},
+ aiLabel:{en:"Answer from the guide",zh:"根据指南的回答"},
+ atriaLabel:{en:"Atria's follow-up",zh:"Atria 的补充答复"},
+ pending:{en:"Atria will follow up.",zh:"Atria 会跟进答复。"},
+ noQ:{en:"No questions here yet. Ask the first one.",zh:"这里还没有提问。来问第一个吧。"},
+ loadingQ:{en:"Loading questions…",zh:"正在加载提问…"},
+ slowQ:{en:"Saved questions can't be reached right now; they'll appear when the connection is back.",zh:"暂时无法读取已保存的提问；恢复连接后会显示。"},
+ noStore:{en:"Questions can't be saved in this view. Open the page on claude.ai while signed in.",zh:"当前视图无法保存提问。请登录后在 claude.ai 打开本页。"},
+ noWrite:{en:"You can read questions but not ask here. Ask Qian for Contributor access to this page.",zh:"你可以查看提问，但不能在这里提问。请让 Qian 给你本页的 Contributor 权限。"},
+ noAI:{en:"Saved. An instant answer isn't available in this view; Atria will answer.",zh:"已保存。当前视图无法即时回答；Atria 会答复。"},
+ aiFail:{en:"Saved, but the instant answer failed. Atria will answer.",zh:"已保存，但即时回答失败。Atria 会答复。"},
+ saveFail:{en:"Couldn't save the question. Check your connection and try again.",zh:"提问未能保存。请检查网络后重试。"},
+ saved:{en:"Saved.",zh:"已保存。"},
+ showAll:{en:"Show all",zh:"显示全部"}, showLess:{en:"Show fewer",zh:"收起"},
+ allTypes:{en:"All",zh:"全部"},
+ tagged:{en:"tagged by Atria",zh:"Atria 标记"},
+ sec_renewal:{en:"Early Renewal",zh:"提前续约"}, sec_showing:{en:"Showings",zh:"带看"}, sec_receive:{en:"What you receive",zh:"你会收到什么"}, sec_actions:{en:"What you can do",zh:"你能做什么"}, sec_donts:{en:"What not to do",zh:"不要做的事"},
+ nav_renewal:{en:"Early Renewal",zh:"提前续约"}, nav_showing:{en:"Showings",zh:"带看"}, nav_receive:{en:"You receive",zh:"你会收到"}, nav_actions:{en:"You can do",zh:"你能做"}, nav_donts:{en:"Don't",zh:"不要做"}, nav_log:{en:"Q&A log",zh:"问答记录"},
+};
+const ROLES=[
+ {k:"miranda",c:"#F0572B",en:"Miranda",zh:"Miranda",d:{en:"Leasing lead: leasing@ inbox, approvals, signs every renewal first, confirms cancellations.",zh:"租赁负责人：leasing@ 邮箱、各类批准、每份续约租约第一个签字、确认取消。"}},
+ {k:"michael",c:"#2F67F6",en:"Michael",zh:"Michael",d:{en:"On the ground: in every booking group text, last-resort host, posts reschedules, host changes and moves.",zh:"现场负责：在每个预约群里，最后兜底的带看人，发改期、换带看人和换单元的帖子。"}},
+ {k:"aileen",c:"#20C9B7",en:"Aileen",zh:"Aileen",d:{en:"Copied on every renewal decision; can send in tenants' text/email decisions.",zh:"抄送每一个续约决定；可以转交租户通过短信或邮件给出的决定。"}},
+ {k:"qian",c:"#8A5CF6",en:"Qian",zh:"Qian",d:{en:"Owner and approver: time-sensitive lease emails, bug alerts, listing approvals, decides the exceptions.",zh:"负责人和审批人：紧急租约邮件、程序故障提醒、批准发布房源、决定例外情况。"}},
+ {k:"emma",c:"#19B98A",en:"Emma",zh:"Emma",d:{en:"Finance: renewal credits and non-renewal rewards in Buildium, Thursday CP payouts.",zh:"财务：Buildium 里的续约返现和不续约奖励，周四给 CP 付款。"}},
+ {k:"jin",c:"#E39A2D",en:"Jin",zh:"Jin",d:{en:"Accounting lead (Emma reports to Jin): oversees credits, rewards and host payouts.",zh:"会计负责人（Emma 向 Jin 汇报）：监督返现、奖励和带看人报酬。"}},
+];
+const ALLR=ROLES.map(r=>r.k);
+
+/* icons */
+const IC={
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ thread:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',
+ hash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>',
+ sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>',
+ sign:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l9.5-9.5a2 2 0 0 1 3 3L9 19H6z"/></svg>',
+ sheet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ form:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+ bot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
+ key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2"/></svg>',
+ money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5M6 10.5V19h12v-8.5"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+};
+
+/* ================= renewal data ================= */
+const WINDOWS=[
+ {n:1,from:"2026-11-18",to:"2027-01-31",d:{en:"11/18 – 1/31",zh:"11/18 – 1/31"},m:0.7,r:150},
+ {n:2,from:"2027-02-01",to:"2027-02-28",d:{en:"2/1 – 2/28",zh:"2/1 – 2/28"},m:0.5,r:100},
+ {n:3,from:"2027-03-01",to:"2027-03-31",d:{en:"3/1 – 3/31",zh:"3/1 – 3/31"},m:0.4,r:60},
+ {n:4,from:"2027-04-01",to:"2027-04-15",d:{en:"4/1 – 4/15",zh:"4/1 – 4/15"},m:0.2,r:40},
+ {n:5,from:"2027-04-16",to:"2027-04-30",d:{en:"4/16 – 4/30",zh:"4/16 – 4/30"},m:0.2,r:0},
+ {n:6,from:"2027-05-01",to:"2027-07-01",d:{en:"5/1 – notice deadline",zh:"5/1 – 通知截止日"},m:0,r:0},
+];
+const RENFACTS=[
+ {t:{en:"Only the form counts",zh:"只认表单"},d:{en:"A decision by text or email is recorded but earns no incentive for that tenant. The rest of the unit keeps its credit from the first qualified Renew form.",zh:"通过短信或邮件给出的决定会被记录，但该租户没有奖励。单元其他人仍按第一份合格的 Renew 表单拿返现。"}},
+ {t:{en:"Notice deadlines",zh:"通知截止日"},d:{en:"5/1 for 5/31 leases · 5/31 for 6/30 · 7/1 for 7/31. After that a decision is Late and the unit is listed.",zh:"5/31 到期的租约截止 5/1 · 6/30 到期截止 5/31 · 7/31 到期截止 7/1。之后的决定算 Late，单元会挂出招租。"}},
+ {t:{en:"Roommates",zh:"室友"},d:{en:"If one renews and another doesn't, the renewer pays the full unit until a new roommate signs a Subtenant Agreement.",zh:"一人续约、另一人不续时，续约人要承担整个单元的租金，直到新室友签订 Subtenant Agreement。"}},
+];
+const RENFLOW=[
+ {ic:"mail",t:{en:"Renewal email",zh:"续约邮件"},w:{en:"11/18 · 2/1 · 3/1 · 4/1",zh:"11/18 · 2/1 · 3/1 · 4/1"},r:["miranda","aileen"],
+  h:{en:"One email per unit from leasing@",zh:"每个单元一封，从 leasing@ 发出"},
+  b:{en:["Sent 11/18/2026 to all 78 units (165 tenants), with the unit's 2027 renewal rent and the form link.","Follow-ups on 2/1, 3/1 and 4/1 announce the next window; only units still at No response get them.","Short reminders to each undecided tenant on 1/24, 2/21, 3/24, 4/8 and 4/23.","Every tenant email is copied to leasing@."],
+     zh:["2026-11-18 已发给全部 78 个单元（165 位租户），附该单元 2027 续约租金和表单链接。","2/1、3/1、4/1 的跟进邮件公布下一个时段，只发给仍是 No response 的单元。","1/24、2/21、3/24、4/8、4/23 给尚未决定的租户各发一封简短提醒。","所有给租户的邮件都抄送 leasing@。"]}},
+ {ic:"form",t:{en:"Tenant submits the form",zh:"租户提交表单"},w:{en:"any time",zh:"随时"},r:["miranda","aileen"],
+  h:{en:"Every tenant answers for themselves",zh:"每位租户各自回答"},
+  b:{en:["Renew or Not renewing, on the Google Form (signed in with Google).","The submission time sets the window for the whole unit's credit.","A tenant who only texts or emails: staff forward a screenshot to Atria (see What you can do). No incentive for that tenant."],
+     zh:["在 Google 表单上选 Renew 或 Not renewing（需登录 Google）。","提交时间决定整个单元返现所在的时段。","只发短信或邮件的租户：员工把截图转给 Atria（见“你能做什么”）。该租户没有奖励。"]}},
+ {ic:"bot",t:{en:"Atria records it",zh:"Atria 记录"},w:{en:"hourly at :30",zh:"每小时 :30"},r:["miranda","aileen","michael"],
+  h:{en:"Recorded, confirmed, announced",zh:"记录、确认、通报"},
+  b:{en:["Checks the email against Buildium; a wrong unit on the form is corrected and the tenant told.","Confirmation email to the tenant; \"decision received\" email to leasing@, cc Aileen.","Post in the unit's #leasing-management thread, @Miranda and @Michael.","Roommates who haven't answered get a reminder (E11); 48 h after the first Renew, the renewer is asked when the roommates will decide (E12)."],
+     zh:["用邮箱核对 Buildium；表单上单元填错的会更正并通知租户。","给租户发确认邮件；给 leasing@ 发“已收到决定”邮件，抄送 Aileen。","在 #leasing-management 该单元的 thread 发帖，@Miranda 和 @Michael。","还没回答的室友会收到提醒（E11）；第一份 Renew 48 小时后，会问续约人室友何时决定（E12）。"]}},
+ {ic:"sign",t:{en:"Lease goes out",zh:"租约发出"},w:{en:"automatic",zh:"自动"},r:["miranda","qian"],
+  h:{en:"Built and sent for signature automatically",zh:"自动生成并发送签字"},
+  b:{en:["Starts when every tenant has answered, or at 9 AM the morning after the notice deadline (no-answer tenants are left off).","[TIME SENSITIVE] email to leasing@ and Qian; the renewal is built in Buildium.","Miranda signs first and ticks the Exhibit A utilities; then the renewing tenants."],
+     zh:["所有租户都回答后开始；或在通知截止日次日早上 9 点开始（没回答的租户不在租约上）。","给 leasing@ 和 Qian 发 [TIME SENSITIVE] 邮件；在 Buildium 里生成续约。","Miranda 第一个签字并勾选 Exhibit A 的水电项目；然后是续约的租户。"]}},
+ {ic:"bell",t:{en:"Signatures",zh:"签字"},w:{en:"8 · 11 · 2 · 5 · 8 PT",zh:"太平洋时间 8 · 11 · 14 · 17 · 20 点"},r:["miranda"],
+  h:{en:"Checked five times a day",zh:"每天检查五次"},
+  b:{en:["Atria checks the eSignature status at 8, 11, 2, 5 and 8 (PT).","One reminder a day at 11:00 to the next person who hasn't signed.","Fully signed: posted in the unit thread and the [TIME SENSITIVE] email thread."],
+     zh:["Atria 在太平洋时间 8、11、14、17、20 点检查签字状态。","每天 11:00 给下一位未签字的人发一次提醒。","全部签完：在单元 thread 和 [TIME SENSITIVE] 邮件里通报。"]}},
+ {ic:"money",t:{en:"Credit or listing",zh:"返现或招租"},w:{en:"~20th · D-30",zh:"约 20 号 · 到期前 30 天"},r:["emma","jin","miranda","qian"],
+  h:{en:"Credits, rewards and listings",zh:"返现、奖励和招租"},
+  b:{en:["Renewal credit: entered in Buildium (Rent Credit) around the 20th of the renewal's first month; @Emma and @Miranda in the unit thread with a ledger screenshot. First one due about 6/20/2027.","Not renewing (every tenant): reward credited on the 15th of the last lease month, returned with the deposit.","Listing: when all tenants leave, or 30 days before lease end with no signed renewal, Atria posts LISTING READY and asks for APPROVE LISTING."],
+     zh:["续约返现：在续约首月约 20 号录入 Buildium（Rent Credit），并在单元 thread @Emma 和 @Miranda，附账目截图。第一笔约在 2027-06-20。","不续约（全部租户）：奖励在租约最后一个月的 15 号入账，随押金一起退还。","招租：所有租户都离开，或租约到期前 30 天还没有签好的续约时，Atria 发 LISTING READY，请求 APPROVE LISTING。"]}},
+];
+
+/* ================= showing data ================= */
+const SHOWFLOW=[
+ {ic:"cal",t:{en:"Prospect books",zh:"预约人预约"},w:{en:"≥ 48 h ahead",zh:"至少提前 48 小时"},r:["miranda"],
+  h:{en:"Booked on the website, through Calendly",zh:"在网站上通过 Calendly 预约"},
+  b:{en:["Unit page → In-person Tour. Tue–Sat, 2:00–5:30 pm local time, 30 minutes.","Up to 3 bookings per unit per time slot.","People who call or text +1 (934) 203-9990 are sent to the website to book."],
+     zh:["单元页面 → In-person Tour。周二至周六，当地时间下午 2:00–5:30，每场 30 分钟。","每个单元每个时段最多 3 组。","打电话或发短信到 +1 (934) 203-9990 的人会被引导到网站预约。"]}},
+ {ic:"bot",t:{en:"Atria records it",zh:"Atria 记录"},w:{en:"within 5 min",zh:"5 分钟内"},r:["miranda","michael","qian"],
+  h:{en:"Sheet, roster, thread, staff email",zh:"排期表、名册、thread、员工邮件"},
+  b:{en:["Row in the scheduling sheet and the CP roster.","Host starts as the placeholder Atria Collab; Michael stays the last-resort host.","Post in the unit thread; \"Showing booked\" email to leasing@ + Michael."],
+     zh:["在排期表和 CP 名册里各记一行。","带看人先由 Atria Collab 占位；Michael 仍是最后兜底。","在单元 thread 发帖；给 leasing@ + Michael 发 “Showing booked” 邮件。"]}},
+ {ic:"home",t:{en:"Tenants told",zh:"通知现租户"},w:{en:"same run",zh:"同时"},r:["miranda"],
+  h:{en:"24-hour notice and the host ask",zh:"24 小时通知和询问带看人"},
+  b:{en:["Each current tenant gets the 24-hour notice of entry (once per unit and time).","Each tenant is also asked to host it: the first YES becomes the host ($300 if the prospect signs).","Questions go to Collab Leasing Team, +1 341-202-5530 or leasing@."],
+     zh:["每位现租户收到 24 小时进入通知（同一单元同一时间只发一次）。","同时问每位租户是否愿意带看：第一个回复 YES 的人成为带看人（预约人签约可得 $300）。","有问题联系 Collab Leasing Team：+1 341-202-5530 或 leasing@。"]}},
+ {ic:"sms",t:{en:"Group text",zh:"群短信"},w:{en:"6-hour cycle",zh:"每 6 小时"},r:["michael","miranda","qian"],
+  h:{en:"One group per booking",zh:"每个预约一个群"},
+  b:{en:["PeisorealtyBot opens a group: prospect, host, Michael and Collab Leasing (341-202-5530).","Confirmation: \"Your showing at <property>, Unit <unit>, is confirmed for <date> at <time>.\"","If the host changes, a new group with the new host's name and phone."],
+     zh:["PeisorealtyBot 建群：预约人、带看人、Michael 和 Collab Leasing（341-202-5530）。","确认消息：“Your showing at <物业>, Unit <单元>, is confirmed for <日期> at <时间>.”","带看人变更时，建一个有新带看人姓名和手机号的新群。"]}},
+ {ic:"key",t:{en:"Host gets details",zh:"带看人收到信息"},w:{en:"after host is set",zh:"带看人确定后"},r:["michael","miranda"],
+  h:{en:"Showing details email + calendar invite",zh:"带看信息邮件 + 日历邀请"},
+  b:{en:["Sent to the host, cc leasing@ and Michael.","A tenant hosting their own unit uses their own key: no codes in the email.","Codes never go to prospects."],
+     zh:["发给带看人，抄送 leasing@ 和 Michael。","租户带看自己的单元用自己的钥匙：邮件里不含密码。","密码永远不发给预约人。"]}},
+ {ic:"bell",t:{en:"Reminders",zh:"提醒"},w:{en:"day before · 4 h",zh:"前一天 · 4 小时前"},r:["michael"],
+  h:{en:"Group and one-to-one reminders",zh:"群提醒和一对一提醒"},
+  b:{en:["Day before: group reminder (C1). 4 hours before: group reminder (C2).","About 24 h before, the prospect also gets a one-to-one reminder.","A time agreed only in the group text doesn't change the booking."],
+     zh:["前一天：群提醒（C1）。4 小时前：群提醒（C2）。","大约提前 24 小时，预约人还会收到一对一提醒。","只在群里商定的时间不会改变预约。"]}},
+ {ic:"check",t:{en:"After the showing",zh:"带看之后"},w:{en:"+15 min · +48 h",zh:"+15 分钟 · +48 小时"},r:["michael","miranda","qian","emma","jin"],
+  h:{en:"Follow-up and host pay",zh:"跟进和带看报酬"},
+  b:{en:["Group follow-up with the application link (D1); the host is asked privately who showed it (D2); one last follow-up at 48 h (D3).","Atria marks Attended or No-show.","$300 to the host who showed the person who signs; paid only after Miranda or Qian approves in the unit thread. Tenants: Buildium rent credit. Outside CPs: Thursday finance payout (Emma)."],
+     zh:["群里发跟进和申请链接（D1）；单独问带看人实际是谁带的（D2）；48 小时后最后跟进一次（D3）。","Atria 标记 Attended 或 No-show。","$300 给实际带看了最终签约人的带看人；Miranda 或 Qian 在单元 thread 批准后才发。租户：Buildium 租金抵扣。外部 CP：周四财务付款（Emma）。"]}},
+];
+const SHOWFACTS=[
+ {t:{en:"Who hosts",zh:"谁来带看"},d:{en:"A current tenant who says YES → an outside CP → Michael. Until someone is set, the host shows as Atria Collab.",zh:"回复 YES 的现租户 → 外部 CP → Michael。在确定之前，带看人显示为 Atria Collab。"}},
+ {t:{en:"Reschedules keep the host",zh:"改期保留带看人"},d:{en:"A rescheduled booking (new Booking ID) keeps the original host for the same unit.",zh:"改期后的预约（新的 Booking ID）沿用同一单元原来的带看人。"}},
+ {t:{en:"Cancellations",zh:"取消"},d:{en:"Tenants get a cancellation note when the last booking at that time goes; the group gets a cancellation message.",zh:"该时间最后一组取消时，现租户收到取消说明；群里收到取消消息。"}},
+];
+const CHANGES=[
+ {k:"resch",ic:"cal",t:{en:"Reschedule",zh:"改期"},who:{en:"Michael, Miranda, Qian",zh:"Michael、Miranda、Qian"},
+  post:{en:"@Atria reschedule Jane's Tue 12/1 2pm showing to Thu 12/3 3pm",zh:"@Atria 把 Jane 周二 12/1 2pm 的带看改期到 周四 12/3 3pm"},
+  reply:{en:"Moved through Calendly: Jane Doe, College #13, now Thu 12/3 3:00 PM PT. Tenants get a new 24-hour notice; the host stays the same.",zh:"已通过 Calendly 改期：Jane Doe，College #13，改为 周四 12/3 3:00 PM PT。现租户会收到新的 24 小时通知；带看人不变。"},
+  rule:{en:"New time at least 24 h away, Tue–Sat 2–5 pm, under 3 bookings. Under 48 h away, Calendly won't take it: Atria tells you to do it by hand.",zh:"新时间至少在 24 小时以后、周二至周六下午 2–5 点、未满 3 组。不到 48 小时 Calendly 不接受：Atria 会提示人工处理。"}},
+ {k:"host",ic:"users",t:{en:"Change the host",zh:"换带看人"},who:{en:"Michael, Miranda, Qian",zh:"Michael、Miranda、Qian"},
+  post:{en:"@Atria host for Wed 12/2 2pm: H-007",zh:"@Atria 12/2 2pm 的带看人换成 H-007"},
+  reply:{en:"Host for College #13 Wed 12/2 2:00 PM PT set to Pete Wong (H-007). Within about 5 minutes the sheet shows him and he gets the showing details.",zh:"College #13 周三 12/2 2:00 PM PT 的带看人已改为 Pete Wong（H-007）。约 5 分钟内排期表会更新，他会收到带看信息。"},
+  rule:{en:"Use a host ID, or a new person's name, phone and email (they're added to the roster). Tenants are no longer asked for that time.",zh:"写带看人编号，或新人的姓名、手机号和邮箱（会被加入名册）。该时段不再询问现租户。"}},
+ {k:"move",ic:"home",t:{en:"Move to another unit",zh:"换单元"},who:{en:"Michael, Miranda, Qian",zh:"Michael、Miranda、Qian"},
+  post:{en:"@Atria move Jane's 12/1 2pm showing to Mine #1B",zh:"@Atria 把 Jane 12/1 2pm 的带看移到 Mine #1B"},
+  reply:{en:"Moved Jane Doe to Mine #1B at the same time (Tue 12/1 2:00 PM ET). Prospect, both units' tenants and staff are told; I posted in both threads.",zh:"已把 Jane Doe 移到 Mine #1B，时间不变（周二 12/1 2:00 PM ET）。预约人、两个单元的现租户和员工都已通知；两个 thread 都已发帖。"},
+  rule:{en:"Same property, same time, a listed unit with room, at least 24 h before the showing.",zh:"同一物业、同一时间、有空位的在租单元，且距离带看至少 24 小时。"}},
+ {k:"cancel",ic:"stop",t:{en:"Cancel a showing",zh:"取消带看"},who:{en:"Miranda, Qian",zh:"Miranda、Qian"},
+  post:{en:"Cancel Jane's Sat 2pm showing",zh:"取消 Jane 周六 2pm 的带看"},
+  reply:{en:"Found: Jane Doe, Mine #1A, Sat 11/28 2:00 PM ET (Calendly). Cancel it? [C6R7] Reply \"yes\" or \"no\".",zh:"找到：Jane Doe，Mine #1A，周六 11/28 2:00 PM ET（Calendly）。确认取消吗？[C6R7] 回复 “yes” 或 “no”。"},
+  rule:{en:"Nothing is cancelled until a yes. No answer from Miranda 4 h before the showing: Atria asks Qian. Leased units get the same ask.",zh:"没有 yes 不会取消。带看前 4 小时 Miranda 仍未回复：Atria 会问 Qian。单元已出租时也会这样询问。"}},
+];
+
+/* ================= receive ================= */
+const REC_TABS=[
+ {k:"email",ic:"mail",t:{en:"Emails",zh:"邮件"}},
+ {k:"thread",ic:"thread",t:{en:"Unit threads",zh:"单元 thread"}},
+ {k:"channel",ic:"hash",t:{en:"Channels",zh:"频道"}},
+ {k:"sms",ic:"sms",t:{en:"Text messages",zh:"短信"}},
+];
+const RECEIVE=[
+ // emails
+ {tab:"email",p:"ren",ic:"mail",r:["miranda","aileen"],t:{en:"\"2027 Early Bird renewal decision received: <address> #<unit>\"",zh:"“2027 Early Bird renewal decision received: <地址> #<单元>”"},m:{en:"To leasing@, cc Aileen · each form, within the hour",zh:"发 leasing@，抄送 Aileen · 每份表单，一小时内"},d:{en:"The unit, decision, who submitted, the window and its credit or reward, and the next step. Replies stay in one thread per unit.",zh:"单元、决定、提交人、所在时段及返现或奖励、下一步。每个单元一个邮件线程。"}},
+ {tab:"email",p:"ren",ic:"mail",r:["miranda"],t:{en:"Copies of every tenant renewal email",zh:"所有给租户的续约邮件副本"},m:{en:"cc leasing@ · on each send date",zh:"抄送 leasing@ · 每个发送日"},d:{en:"Renewal email and follow-ups, reminders, confirmations, roommate reminders (E11), early-renewer email (E12), unit corrections, D-40 / D-30 notices, listed notice.",zh:"续约邮件和跟进、提醒、确认、室友提醒（E11）、提前续约人邮件（E12）、单元更正、到期前 40/30 天通知、招租通知。"}},
+ {tab:"email",p:"ren",ic:"bell",r:["miranda","qian"],t:{en:"\"[TIME SENSITIVE] Ready to build renewal lease – <property> <unit>\"",zh:"“[TIME SENSITIVE] Ready to build renewal lease – <物业> <单元>”"},m:{en:"To leasing@ + Qian · when a unit's lease is ready",zh:"发 leasing@ + Qian · 单元租约准备就绪时"},d:{en:"The same thread then gets the draft screenshot, \"sent for signature\" and \"fully signed\". If Buildium is signed out, it asks a staff member to sign in on the Atria Mac and reply \"Signed in\".",zh:"同一线程随后会收到草稿截图、“已发送签字”和“已全部签署”。如果 Buildium 已登出，会请员工在 Atria 的 Mac 上登录并回复 “Signed in”。"}},
+ {tab:"email",p:"ren",ic:"sign",r:["miranda"],t:{en:"Buildium: \"A lease for <property> is ready for your signature\"",zh:"Buildium：“A lease for <物业> is ready for your signature”"},m:{en:"To Miranda · each renewal; reminder at 11:00 daily until signed",zh:"发 Miranda · 每份续约；未签时每天 11:00 提醒"},d:{en:"Miranda signs first for Collab and ticks the Exhibit A utilities. Then it goes to the tenants.",zh:"Miranda 代表 Collab 第一个签字，并勾选 Exhibit A 的水电项目。之后发给租户。"}},
+ {tab:"email",p:"ren",ic:"mail",r:["miranda","aileen"],t:{en:"Atria's reply to a forwarded text/email decision",zh:"Atria 对转交的短信/邮件决定的回复"},m:{en:"To the staff member who sent it · same day",zh:"发给转交的员工 · 当天"},d:{en:"What was recorded in the tracker and the Buildium file link. No incentive for that tenant.",zh:"在追踪表里记录了什么，以及 Buildium 文件链接。该租户没有奖励。"}},
+ {tab:"email",p:"ren",ic:"bell",r:["qian"],t:{en:"\"Urgent: 2027 Early Renewal Incentive Program Bug\"",zh:"“Urgent: 2027 Early Renewal Incentive Program Bug”"},m:{en:"To Qian · 8:00 AM PT, only when something is wrong",zh:"发 Qian · 太平洋时间早上 8:00，只在有问题时"},d:{en:"The daily health check found a job that didn't run, an error, or a stuck lease. Each issue is emailed once.",zh:"每日检查发现有任务没运行、出错或租约卡住。每个问题只发一次。"}},
+ {tab:"email",p:"show",ic:"cal",r:["miranda","michael"],t:{en:"\"Showing booked / cancelled / moved: <unit>, <date time>\"",zh:"“Showing booked / cancelled / moved: <单元>, <日期时间>”"},m:{en:"To leasing@ + Michael · within 5 min of the change",zh:"发 leasing@ + Michael · 变化后 5 分钟内"},d:{en:"Staff copy of every booking event, with the prospect, others attending and the time.",zh:"每个预约变化的员工副本，含预约人、同行人和时间。"}},
+ {tab:"email",p:"show",ic:"home",r:["miranda"],t:{en:"Copies of tenant notices",zh:"给现租户通知的副本"},m:{en:"cc leasing@",zh:"抄送 leasing@"},d:{en:"24-hour notice of entry, cancellation note, the host ask, and replies to tenant objections (template E).",zh:"24 小时进入通知、取消说明、询问带看人的邮件，以及对现租户异议的回复（模板 E）。"}},
+ {tab:"email",p:"show",ic:"users",r:["miranda","michael"],t:{en:"\"A tenant will host\" notice",zh:"“有租户愿意带看”通知"},m:{en:"To leasing@ + Michael · on the first YES",zh:"发 leasing@ + Michael · 第一个 YES 时"},d:{en:"Who said YES, for which unit and time. Later YESes get \"a roommate already replied\".",zh:"谁回复了 YES、哪个单元哪个时间。之后的 YES 会收到“已有室友先回复”。"}},
+ {tab:"email",p:"show",ic:"key",r:["michael","miranda"],t:{en:"\"Showing details\" email + calendar invite",zh:"“Showing details” 邮件 + 日历邀请"},m:{en:"To the host, cc leasing@ + Michael",zh:"发带看人，抄送 leasing@ + Michael"},d:{en:"Also \"Showing reassigned\" to the old host and \"Showing updated\" when bookings change. With the placeholder, the host copy goes to atria.collab@.",zh:"带看人变更时旧带看人收到 “Showing reassigned”，预约变化时收到 “Showing updated”。占位期间，带看人那份发到 atria.collab@。"}},
+ {tab:"email",p:"show",ic:"bell",r:["miranda"],t:{en:"Alerts to leasing@",zh:"发给 leasing@ 的提醒"},m:{en:"When something needs a person",zh:"需要人处理时"},d:{en:"\"Showing booked for a unit that is not listed\" (decide: move or cancel). \"Door-code email NOT sent\" (the host's email is also a prospect's).",zh:"“Showing booked for a unit that is not listed”（决定移走还是取消）。“Door-code email NOT sent”（带看人的邮箱同时是某个预约人的）。"}},
+ {tab:"email",p:"show",ic:"cal",r:["miranda"],t:{en:"Calendly's own booking and cancellation emails",zh:"Calendly 自动发的预约和取消邮件"},m:{en:"To leasing@",zh:"发 leasing@"},d:{en:"Calendly sends these by itself; Atria's records are the scheduling sheet and the unit thread.",zh:"这些是 Calendly 自动发的；Atria 的记录以排期表和单元 thread 为准。"}},
+ // threads
+ {tab:"thread",p:"ren",ic:"form",r:["miranda","michael"],t:{en:"\"🔄 2027 Early Bird renewal form received\"",zh:"“🔄 2027 Early Bird renewal form received”"},m:{en:"@Miranda @Michael · each form",zh:"@Miranda @Michael · 每份表单"},d:{en:"Decision, who submitted, other tenants, window and credit or reward, tracker link.",zh:"决定、提交人、其他租户、所在时段及返现或奖励、追踪表链接。"}},
+ {tab:"thread",p:"ren",ic:"thread",r:["miranda","michael"],t:{en:"\"🔄 2027 Renewal update\"",zh:"“🔄 2027 Renewal update”"},m:{en:"@Miranda @Michael · any tracker change",zh:"@Miranda @Michael · 追踪表有变化时"},d:{en:"Confirmed, lease signed, listed, reward payable, late. Flags: conflicting answers in one unit, a late form, 14 days or less to the deadline with no response.",zh:"已确认、租约已签、已招租、可发奖励、逾期。提醒：同一单元答案冲突、表单逾期、距截止 14 天内仍无回复。"}},
+ {tab:"thread",p:"ren",ic:"sign",r:["miranda","michael","qian"],t:{en:"Renewal lease sent / fully signed",zh:"续约租约已发送 / 已全部签署"},m:{en:"With a screenshot",zh:"附截图"},d:{en:"Posted when the lease is sent for signature and again when everyone has signed.",zh:"租约发送签字时发一次，全部签完再发一次。"}},
+ {tab:"thread",p:"ren",ic:"home",r:["miranda","qian"],t:{en:"\"LISTING READY <unit>\" · asks for APPROVE LISTING",zh:"“LISTING READY <单元>” · 请求 APPROVE LISTING"},m:{en:"@Miranda @Qian · same day the unit is free",zh:"@Miranda @Qian · 单元确定空出当天"},d:{en:"Listing draft and photo links. Nothing is published before an approval.",zh:"招租草稿和照片链接。批准前不会发布。"}},
+ {tab:"thread",p:"fin",ic:"money",r:["emma","jin","miranda"],t:{en:"Renewal credit issued (ledger screenshot)",zh:"续约返现已录入（附账目截图）"},m:{en:"@Emma @Miranda · ~20th of the renewal's first month",zh:"@Emma @Miranda · 续约首月约 20 号"},d:{en:"Rent Credit account, dated the first day of the renewal lease. First one due about 6/20/2027 (Derby #6).",zh:"Rent Credit 账户，日期为续约租约第一天。第一笔约在 2027-06-20（Derby #6）。"}},
+ {tab:"thread",p:"fin",ic:"money",r:["emma","jin","miranda"],t:{en:"Non-renewal reward credited",zh:"不续约奖励已入账"},m:{en:"15th of the last lease month (first: 5/15/2027)",zh:"租约最后一个月的 15 号（第一笔 2027-05-15）"},d:{en:"Rent Credit, memo \"Early Renewal Incentive\", returned with the deposit. Only when every tenant is not renewing and staff confirmed move-out.",zh:"Rent Credit，备注 “Early Renewal Incentive”，随押金退还。只有全部租户不续约且员工确认搬出时才发。"}},
+ {tab:"thread",p:"show",ic:"cal",r:["miranda","michael","qian"],t:{en:"\"Showing booked (Calendly)\" / cancelled / moved / rescheduled",zh:"“Showing booked (Calendly)” / 取消 / 移动 / 改期"},m:{en:"Within 5 min",zh:"5 分钟内"},d:{en:"Every booking event for the unit. A unit with no thread gets a new one named after it.",zh:"该单元的每个预约变化。没有 thread 的单元会新建一个以单元命名的 thread。"}},
+ {tab:"thread",p:"show",ic:"users",r:["miranda","michael","qian"],t:{en:"Host updates and Atria's replies",zh:"带看人更新和 Atria 的回复"},m:{en:"After a tenant YES or a staff post",zh:"现租户 YES 或员工发帖后"},d:{en:"Host set by a tenant's YES; confirmations of host changes, moves and reschedules; \"which showing?\" when a post is unclear.",zh:"现租户 YES 后确定的带看人；换带看人、换单元、改期的确认；帖子不清楚时的 “哪一场？”。"}},
+ {tab:"thread",p:"show",ic:"stop",r:["miranda","qian"],t:{en:"\"Cancel these showing(s)? [C6R7]\"",zh:"“Cancel these showing(s)? [C6R7]”"},m:{en:"@Miranda · waits for yes / no",zh:"@Miranda · 等待 yes / no"},d:{en:"After a staff cancel request, or when a listed unit is leased. 4 hours before the showing with no answer, Atria DMs Qian.",zh:"员工要求取消后，或在租单元已出租时。带看前 4 小时仍无回复，Atria 私信 Qian。"}},
+ {tab:"thread",p:"show",ic:"key",r:["michael","miranda"],t:{en:"\"Arrange access\" for a unit with no lock info",zh:"没有门锁信息的单元“安排进入方式”"},m:{en:"@Michael @Miranda",zh:"@Michael @Miranda"},d:{en:"The roster Access tab has nothing for this unit or building door; someone needs to arrange entry.",zh:"名册 Access 表里没有这个单元或楼门的信息；需要有人安排进入方式。"}},
+ {tab:"thread",p:"fin",ic:"money",r:["miranda","qian","emma","jin"],t:{en:"Host pay to approve",zh:"待批准的带看报酬"},m:{en:"When a showing leads to a signed lease",zh:"带看促成签约时"},d:{en:"$300 to the host who showed the signer (none if Michael showed it), $100 cooperation credit to the unit's tenants. Paid only after Miranda or Qian approves.",zh:"$300 给带看了签约人的带看人（Michael 带看的不发），$100 配合奖励给该单元现租户。Miranda 或 Qian 批准后才发。"}},
+ // channels
+ {tab:"channel",p:"both",ic:"hash",r:ALLR,t:{en:"#leasing-management: Weekly Leasing Management Summary",zh:"#leasing-management：每周租赁管理汇总"},m:{en:"Sundays 6 PM PT",zh:"每周日太平洋时间 18:00"},d:{en:"A 7-day summary of leasing activity.",zh:"过去 7 天的租赁情况汇总。"}},
+ {tab:"channel",p:"ren",ic:"hash",r:["miranda","qian"],t:{en:"#leasing-management: daily live-listing check",zh:"#leasing-management：每日在线房源检查"},m:{en:"6 AM PT, only while units are listed",zh:"太平洋时间 6:00，只在有房源上线时"},d:{en:"Checks each live Zillow listing once a day.",zh:"每天检查一次每个在线的 Zillow 房源。"}},
+ {tab:"channel",p:"ren",ic:"hash",r:["qian","miranda"],t:{en:"#2027-lease-renewal-setup: program alerts",zh:"#2027-lease-renewal-setup：项目提醒"},m:{en:"Only when something needs a decision",zh:"只在需要决定时"},d:{en:"A lease build stopped (unit, end date or rent didn't match), a form that matched no tenant, a forwarded decision to record, an email that needs Qian or Miranda.",zh:"租约生成被停止（单元、到期日或租金不符）、表单匹配不到租户、待记录的转交决定、需要 Qian 或 Miranda 处理的邮件。"}},
+ // sms
+ {tab:"sms",p:"show",ic:"sms",r:["michael","miranda"],t:{en:"Booking group confirmation",zh:"预约群确认消息"},m:{en:"From +1 (934) 203-9990 · one group per Booking ID",zh:"来自 +1 (934) 203-9990 · 每个 Booking ID 一个群"},d:{en:"\"AskDwell: Your showing at <property>, Unit <unit>, is confirmed for <date> at <time> <PT/ET>.\" Members: prospect, host, Michael, Collab Leasing (341-202-5530).",zh:"“AskDwell: Your showing at <物业>, Unit <单元>, is confirmed for <日期> at <时间> <PT/ET>.” 成员：预约人、带看人、Michael、Collab Leasing（341-202-5530）。"}},
+ {tab:"sms",p:"show",ic:"users",r:["michael","miranda"],t:{en:"New group when the host changes",zh:"带看人变更时的新群"},m:{en:"After a tenant YES or a staff change",zh:"现租户 YES 或员工更换后"},d:{en:"The booking details with the new host's name and phone. No change if the host becomes Michael.",zh:"预约信息和新带看人的姓名、手机号。如果改成 Michael 则不变。"}},
+ {tab:"sms",p:"show",ic:"stop",r:["michael","miranda"],t:{en:"Cancelled and Moved confirmations",zh:"取消和改期确认"},m:{en:"In the original booking's group",zh:"在原预约的群里"},d:{en:"Cancellation apology with the rebook link; a new time or a new unit. A rescheduled booking then gets its own new group.",zh:"取消致歉和重新预约链接；新时间或新单元。改期后的预约会有自己的新群。"}},
+ {tab:"sms",p:"show",ic:"bell",r:["michael","miranda"],t:{en:"Reminders and follow-ups",zh:"提醒和跟进"},m:{en:"Day before · 4 h before · after",zh:"前一天 · 4 小时前 · 之后"},d:{en:"C1 and C2 reminders, D1 follow-up with the application link. Prospect replies come into the same group.",zh:"C1、C2 提醒，D1 跟进附申请链接。预约人的回复也在同一群里。"}},
+ {tab:"sms",p:"show",ic:"sms",r:["michael"],t:{en:"Private host text after the showing (D2)",zh:"带看后发给带看人的私信（D2）"},m:{en:"When you hosted",zh:"你带看时"},d:{en:"Was the prospect interested, who actually showed the unit, who came. Your answer records Attended or No-show.",zh:"预约人是否感兴趣、实际是谁带的、有谁同行。你的回答用来记录 Attended 或 No-show。"}},
+ {tab:"sms",p:"show",ic:"sms",r:["qian"],t:{en:"Placeholder host texts on Qian's phone",zh:"占位带看人的短信发到 Qian 的手机"},m:{en:"Every new booking, until a real host is set",zh:"每个新预约，直到确定真正的带看人"},d:{en:"Atria Collab's number is (341) 333-8544, Qian's phone, so it is in every booking group while Atria Collab is the host.",zh:"Atria Collab 的号码是 (341) 333-8544，也就是 Qian 的手机，所以在 Atria Collab 占位期间，它在每个预约群里。"}},
+];
+
+/* ================= actions ================= */
+const ACT_TABS=[
+ {k:"thread",ic:"thread",t:{en:"Unit thread (#leasing-management)",zh:"单元 thread（#leasing-management）"}},
+ {k:"setup",ic:"hash",t:{en:"#2027-lease-renewal-setup",zh:"#2027-lease-renewal-setup"}},
+ {k:"email",ic:"mail",t:{en:"Email to Atria",zh:"发邮件给 Atria"}},
+ {k:"tools",ic:"sheet",t:{en:"Buildium & sheets",zh:"Buildium 和表格"}},
+];
+const ACTIONS=[
+ {tab:"thread",p:"show",ic:"cal",r:["michael","miranda","qian"],t:{en:"Reschedule a showing",zh:"改期"},ex:"@Atria reschedule Jane's Tue 12/1 2pm showing to Thu 12/3 3pm",d:{en:"Atria checks the new time (24 h+, Tue–Sat 2–5 pm, under 3 bookings) and moves it through the prospect's Calendly link. 24–48 h away: Atria says to do it by hand.",zh:"Atria 核对新时间（24 小时以上、周二至周六下午 2–5 点、未满 3 组），用预约人的 Calendly 链接改期。24–48 小时内：Atria 会提示人工处理。"}},
+ {tab:"thread",p:"show",ic:"users",r:["michael","miranda","qian"],t:{en:"Change the showing host",zh:"换带看人"},ex:"@Atria host for Wed 12/2 2pm: H-007",d:{en:"Or a new person: \"…: Jane Doe, (510) 555-1234, jane@example.com\". The word \"host\" (or 带看人) must come before the new host. Applies to every booking at that time.",zh:"或新人：“…: Jane Doe, (510) 555-1234, jane@example.com”。“host”（或“带看人”）要写在新带看人前面。对该时间的所有预约生效。"}},
+ {tab:"thread",p:"show",ic:"home",r:["michael","miranda","qian"],t:{en:"Move a booking to another unit",zh:"把预约移到其他单元"},ex:"@Atria move Jane's 12/1 2pm showing to Mine #1B",d:{en:"Same property and time, a listed unit with room, at least 24 h before the showing.",zh:"同一物业同一时间、有空位的在租单元，距离带看至少 24 小时。"}},
+ {tab:"thread",p:"show",ic:"stop",r:["miranda","qian"],t:{en:"Cancel a showing",zh:"取消带看"},ex:"Cancel Jane's Sat 2pm showing",d:{en:"Atria replies with the booking and a code. Reply \"yes C6R7\" to cancel or \"no\" to keep it. Calendly emails the prospect; the group and tenants are told.",zh:"Atria 回复找到的预约和一个代码。回复 “yes C6R7” 取消，或 “no” 保留。Calendly 会给预约人发邮件；群和现租户都会收到通知。"}},
+ {tab:"thread",p:"ren",ic:"check",r:["miranda","qian"],t:{en:"Approve a listing",zh:"批准招租"},ex:"APPROVE LISTING 2521 Regent #11",d:{en:"Reply to Atria's LISTING READY post. Atria then prepares the Zillow preview for a second approval before anything goes live.",zh:"回复 Atria 的 LISTING READY 帖子。Atria 随后准备 Zillow 预览，上线前还需第二次批准。"}},
+ {tab:"thread",p:"fin",ic:"money",r:["miranda","qian"],t:{en:"Approve host pay or a credit",zh:"批准带看报酬或返现"},ex:"Approved: $300 host pay to H-005 for 3110 College #13",d:{en:"Reply in the unit thread. Tenants are paid by Buildium rent credit; outside CPs in the Thursday finance payout.",zh:"在单元 thread 回复。租户通过 Buildium 租金抵扣支付；外部 CP 在周四财务付款中支付。"}},
+ {tab:"setup",p:"ren",ic:"check",r:["miranda","qian"],t:{en:"Approve a send batch",zh:"批准批量发送"},ex:"✅",d:{en:"Before a large tenant send, Atria posts the count and the rendered emails. A ✅ from Miranda or Qian lets it go.",zh:"大批量发给租户前，Atria 会贴出数量和邮件内容。Miranda 或 Qian 回复 ✅ 后才发。"}},
+ {tab:"email",p:"ren",ic:"mail",r:["miranda","aileen","qian"],t:{en:"Forward a tenant's text or email decision",zh:"转交租户通过短信或邮件给出的决定"},ex:"To: atria.collab@collabhome.io · Subject: 2027 Renewal decision by text/email – 2521 Regent #11 – Jane Doe",d:{en:"Attach a screenshot. Atria records it, files the screenshot in Buildium, posts in the thread and replies to you. That tenant gets no incentive; remind them the form is the way to earn it.",zh:"附上截图。Atria 会记录、把截图存到 Buildium、在 thread 发帖并回复你。该租户没有奖励；提醒他们要用表单才能拿奖励。"}},
+ {tab:"email",p:"ren",ic:"mail",r:["miranda","aileen"],t:{en:"Ask Atria about the renewal program",zh:"向 Atria 询问续约项目"},ex:"To: atria.collab@collabhome.io",d:{en:"Atria answers every email from Miranda the same day, in the same thread. Decisions it can't make go to Qian or Miranda.",zh:"Atria 当天在同一线程回复 Miranda 的每封邮件。它不能决定的会交给 Qian 或 Miranda。"}},
+ {tab:"tools",p:"ren",ic:"sign",r:["miranda"],t:{en:"Sign the renewal lease first",zh:"第一个签续约租约"},ex:"Buildium email: \"A lease for <property> is ready for your signature\"",d:{en:"Sign as Miranda Jiang and tick the Exhibit A utilities that apply. Tenants get it after you.",zh:"以 Miranda Jiang 身份签字，并勾选适用的 Exhibit A 水电项目。之后才发给租户。"}},
+ {tab:"tools",p:"ren",ic:"key",r:["miranda","qian","michael"],t:{en:"Sign in to Buildium on the Atria Mac",zh:"在 Atria 的 Mac 上登录 Buildium"},ex:"Reply: Signed in",d:{en:"Only when a [TIME SENSITIVE] email asks. Type the password yourself; Atria never handles passwords or codes.",zh:"只在 [TIME SENSITIVE] 邮件要求时。自己输入密码；Atria 从不处理密码或验证码。"}},
+ {tab:"tools",p:"ren",ic:"sheet",r:["miranda","aileen"],t:{en:"Mark move-out confirmed and the listed date",zh:"标记已确认搬出和招租日期"},ex:"Tracker → Units: S = Yes · Z = listed date",d:{en:"S = Yes when every occupant has confirmed move-out or renewal (needed for the non-renewal reward). Z starts the \"unit listed\" email to tenants.",zh:"所有住户确认搬出或续约后 S = Yes（不续约奖励需要）。填 Z 后会给租户发“单元已招租”邮件。"}},
+ {tab:"tools",p:"ren",ic:"stop",r:["qian","miranda"],t:{en:"Pause the whole renewal program",zh:"暂停整个续约项目"},ex:"Tracker → Terms: PAUSE = TRUE",d:{en:"Every renewal job stops until it is set back to FALSE. For emergencies only.",zh:"所有续约任务停止，直到改回 FALSE。仅限紧急情况。"}},
+];
+
+/* ================= don'ts ================= */
+const DONTS=[
+ {p:"show",r:["michael","miranda","qian"],t:{en:"Don't treat a time agreed in the group text as a change",zh:"不要把群里商定的时间当成改期"},w:{en:"The booking, the tenants' notice and the host's invite stay on the old time.",zh:"预约、现租户的通知和带看人的邀请都还是原来的时间。"},i:{en:"Post the reschedule in the unit thread, or ask the prospect to reschedule in Calendly.",zh:"在单元 thread 发改期帖，或请预约人在 Calendly 自己改期。"}},
+ {p:"show",r:ALLR,t:{en:"Don't type in the scheduling sheet's booking rows or V/W columns",zh:"不要在排期表的预约行或 V/W 列里手动输入"},w:{en:"V/W are formulas fed by Host Assignments; typing breaks them. Status and booking rows are written by Atria; the Group Message Log belongs to PeisorealtyBot.",zh:"V/W 是由 Host Assignments 生成的公式，手动输入会破坏它。状态和预约行由 Atria 写入；Group Message Log 属于 PeisorealtyBot。"},i:{en:"Change hosts, times and units with a post in the unit thread.",zh:"换带看人、时间和单元都在单元 thread 发帖。"}},
+ {p:"show",r:["miranda","michael","qian"],t:{en:"Don't email Atria to cancel or move a showing",zh:"不要发邮件让 Atria 取消或修改带看"},w:{en:"Atria only acts on showing changes posted in the unit thread.",zh:"Atria 只处理在单元 thread 里发的带看改动。"},i:{en:"Post in the unit's thread in #leasing-management.",zh:"在 #leasing-management 该单元的 thread 里发帖。"}},
+ {p:"show",r:ALLR,t:{en:"Never send door codes to a prospect, or post codes anywhere shared",zh:"永远不要把门锁密码发给预约人，或贴在任何共享的地方"},w:{en:"Codes go only to the showing host by email and invite. Not in Discord, sheets, Drive or group texts.",zh:"密码只通过邮件和日历邀请发给带看人。不放在 Discord、表格、Drive 或群短信里。"},i:{en:"If a prospect needs to get in, the host lets them in.",zh:"预约人需要进门时，由带看人开门。"}},
+ {p:"ren",r:["miranda","aileen","qian"],t:{en:"Don't promise an Early Bird reward for a decision given by text or email",zh:"不要对通过短信或邮件给出的决定承诺 Early Bird 奖励"},w:{en:"Only the form earns the credit or reward. A message saying \"I submitted it\" isn't proof; Atria checks the form sheet.",zh:"只有表单才能拿返现或奖励。说“我已经提交了”的消息不算证明；Atria 以表单记录为准。"},i:{en:"Send the tenant the form link and forward their message to Atria.",zh:"把表单链接发给租户，并把他们的消息转给 Atria。"}},
+ {p:"ren",r:["miranda","aileen"],t:{en:"Don't send the old rentals.collabhome.io/renew link",zh:"不要发旧的 rentals.collabhome.io/renew 链接"},w:{en:"It's an old draft. Forms sent through it are not recorded.",zh:"那是旧草稿。通过它提交的不会被记录。"},i:{en:"Use the Google Form link from the renewal emails.",zh:"使用续约邮件里的 Google 表单链接。"}},
+ {p:"ren",r:["miranda"],t:{en:"In Buildium, don't edit or cancel a renewal Atria sent",zh:"在 Buildium 里不要修改或取消 Atria 发出的续约"},w:{en:"Never click \"Record intent to move out\" or \"Cancel request\". Changes after the lease goes out are settled by the tenants among themselves.",zh:"不要点 “Record intent to move out” 或 “Cancel request”。租约发出后的变化由租户之间自己协商。"},i:{en:"Ask in the unit thread or email Atria; Qian decides exceptions.",zh:"在单元 thread 问或发邮件给 Atria；例外由 Qian 决定。"}},
+ {p:"ren",r:["miranda","aileen","qian"],t:{en:"Don't type over formula cells in the renewal tracker",zh:"不要覆盖续约追踪表里的公式单元格"},w:{en:"Credits and rewards are calculated; typing over them gives wrong amounts. Form responses can't be edited.",zh:"返现和奖励是计算出来的；手动覆盖会导致金额错误。表单回复不能修改。"},i:{en:"Ask Atria to record a change; it logs the old value.",zh:"请 Atria 记录改动；它会保留旧值记录。"}},
+ {p:"show",r:["miranda","qian"],t:{en:"Don't change Calendly settings or sign in with another account",zh:"不要修改 Calendly 设置或用其他账号登录"},w:{en:"Hours, 48-hour notice and seats are set for the whole program; seats are synced hourly. Calendly is signed in as leasing@ only.",zh:"带看时段、48 小时提前量和名额是整个项目统一设置的；名额每小时同步一次。Calendly 只用 leasing@ 登录。"},i:{en:"Ask in the unit thread or tell Qian what should change.",zh:"在单元 thread 提出，或告诉 Qian 需要改什么。"}},
+ {p:"both",r:ALLR,t:{en:"Don't post ledger, bank or owner details in Discord",zh:"不要在 Discord 里贴账目、银行或业主信息"},w:{en:"Staff channels and threads are shared widely.",zh:"员工频道和 thread 的可见范围很广。"},i:{en:"Use email to the people who need it.",zh:"用邮件发给需要的人。"}},
+ {p:"both",r:ALLR,t:{en:"Don't give Atria a password or one-time code",zh:"不要把密码或验证码给 Atria"},w:{en:"Atria never handles them, by rule.",zh:"按规定，Atria 从不处理密码或验证码。"},i:{en:"Sign in yourself on the Atria Mac when asked, then reply \"Signed in\".",zh:"需要时自己在 Atria 的 Mac 上登录，然后回复 “Signed in”。"}},
+];
+
+/* ================= state ================= */
+let LANG="en", ROLE="all";
+try{LANG=localStorage.getItem("csg-lang")||"en";ROLE=localStorage.getItem("csg-role")||"all";}catch(e){}
+if(!["en","zh"].includes(LANG))LANG="en";
+if(ROLE!=="all"&&!ALLR.includes(ROLE))ROLE="all";
+const tx=o=>o?(o[LANG]??o.en):"";
+const $=s=>document.querySelector(s);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const roleName=k=>{const r=ROLES.find(x=>x.k===k);return r?r[LANG]:k;};
+
+/* ================= static text ================= */
+function applyText(){
+  document.documentElement.lang=LANG==="zh"?"zh-CN":"en";
+  document.querySelectorAll("[data-t]").forEach(n=>{const v=tx(T[n.dataset.t]);if(n.hasAttribute("data-html"))n.innerHTML=v;else n.textContent=v;});
+  ["ren1","ren2","show1","show2","atria","o1","o2","o3","o4"].forEach(k=>{const n=document.getElementById("s-"+k);if(n)n.textContent=tx(T["s_"+k]);});
+  $("#lang-en").setAttribute("aria-pressed",LANG==="en");$("#lang-zh").setAttribute("aria-pressed",LANG==="zh");
+  const nav=$("#nav");nav.innerHTML="";
+  ["renewal","showing","receive","actions","donts","log"].forEach(k=>{const a=el("a",null,tx(T["nav_"+k]));a.href="#"+k;nav.append(a);});
+  document.querySelectorAll("[data-play]").forEach(b=>{b.textContent=tx(T[flows[b.dataset.play]?.paused?"play":"pause"]);});
+}
+
+/* ================= role bar ================= */
+function renderRoles(){
+  const bar=$("#rolebar");bar.querySelectorAll(".chip").forEach(c=>c.remove());
+  const mk=(k,label,color)=>{const b=el("button","chip");b.setAttribute("aria-pressed",ROLE===k);if(color){const d=el("span","dot");d.style.background=color;b.append(d);}b.append(document.createTextNode(label));b.onclick=()=>{ROLE=k;try{localStorage.setItem("csg-role",k)}catch(e){}renderAll();};return b;};
+  bar.append(mk("all",tx(T.all)));
+  ROLES.forEach(r=>bar.append(mk(r.k,r[LANG],r.c)));
+  const r=ROLES.find(x=>x.k===ROLE);$("#rolehint").textContent=r?tx(r.d):"";
+}
+
+/* ================= windows ================= */
+function renderWindows(){
+  const box=$("#windows");box.innerHTML="";
+  const today=new Date();const iso=today.toISOString().slice(0,10);
+  WINDOWS.forEach((w,i)=>{
+    const now=iso>=w.from&&iso<=w.to;
+    const d=el("div","win"+(now?" now":""));
+    if(now)d.append(el("span","nowpill",tx(T.nowpill)));
+    const bar=el("div","bar");const fill=el("i");fill.style.setProperty("--h",(w.m/0.7*82+6)+"%");fill.style.setProperty("--d",(i*0.12)+"s");
+    if(w.m===0)fill.style.setProperty("--h","4%");
+    bar.append(fill,el("b",null,w.m?w.m+"×":"—"));
+    d.append(bar,el("span","wl",(LANG==="zh"?"时段 ":"Window ")+w.n),el("span","wd",tx(w.d)),el("span","wr",w.r?("$"+w.r+(LANG==="zh"?" 不续约奖励":" if leaving")):(LANG==="zh"?"无不续约奖励":"no leaving reward")));
+    box.append(d);
+  });
+  const f=$("#renfacts");f.innerHTML="";RENFACTS.forEach(x=>{const d=el("div","fact");d.append(el("b",null,tx(x.t)),el("span",null,tx(x.d)));f.append(d);});
+  const s=$("#showfacts");s.innerHTML="";SHOWFACTS.forEach(x=>{const d=el("div","fact");d.append(el("b",null,tx(x.t)),el("span",null,tx(x.d)));s.append(d);});
+}
+
+/* ================= flows ================= */
+const flows={ren:{data:RENFLOW,box:"#renflow",det:"#rendetail",i:0,paused:false,timer:null},show:{data:SHOWFLOW,box:"#showflow",det:"#showdetail",i:0,paused:false,timer:null}};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function renderFlow(k){
+  const f=flows[k],box=$(f.box);box.innerHTML="";
+  const rail=el("div","rail");rail.append(el("i"));box.append(rail,el("span","runner"));
+  f.data.forEach((s,i)=>{
+    const b=el("button","step");b.setAttribute("aria-current",i===f.i);
+    const n=el("span","n");n.innerHTML=IC[s.ic];b.append(n,el("span","t",tx(s.t)),el("span","w",tx(s.w)));
+    b.onclick=()=>{f.i=i;f.paused=true;updFlow(k);};
+    if(ROLE!=="all"&&!s.r.includes(ROLE))b.style.opacity=".45";
+    box.append(b);
+  });
+  updFlow(k);
+}
+function updFlow(k){
+  const f=flows[k],box=$(f.box),n=f.data.length;
+  box.style.setProperty("--p",n>1?f.i/(n-1):0);
+  box.querySelectorAll(".step").forEach((b,i)=>b.setAttribute("aria-current",i===f.i));
+  const s=f.data[f.i],det=$(f.det);det.innerHTML="";
+  const left=el("div");left.append(el("h3",null,tx(s.h)));const ul=el("ul");tx(s.b).forEach(t=>ul.append(el("li",null,t)));left.append(ul);
+  const right=el("div","who");right.append(el("span","lab",tx(T.who)));const mini=el("div","mini");
+  s.r.forEach(r=>{const sp=el("span",r===ROLE?"me":null,roleName(r));mini.append(sp);});
+  right.append(mini,el("span","lab",tx(T.when)),el("span",null,tx(s.w)));
+  det.append(left,right);
+  document.querySelector(`[data-play="${k}"]`).textContent=tx(T[f.paused?"play":"pause"]);
+}
+function startFlows(){
+  Object.keys(flows).forEach(k=>{const f=flows[k];if(reduce)f.paused=true;clearInterval(f.timer);
+    f.timer=setInterval(()=>{if(f.paused||document.hidden)return;f.i=(f.i+1)%f.data.length;updFlow(k);},4200);});
+  document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const f=flows[b.dataset.play];f.paused=!f.paused;updFlow(b.dataset.play);});
+}
+
+/* ================= change cards ================= */
+function renderChanges(){
+  const box=$("#changes");box.innerHTML="";
+  CHANGES.forEach((c,ix)=>{
+    const d=el("div","chg");const h=el("h3");const ic=el("span");ic.innerHTML=IC[c.ic];ic.style.cssText="width:20px;height:20px;color:var(--blue);display:inline-flex";h.append(ic,document.createTextNode(tx(c.t)));
+    d.append(h,el("div","who2",tx(c.who)));
+    const m1=el("div","msg");const a1=el("span","ava",(ix%2?"Mi":"Mr"));a1.style.background=ix%2?"#2F67F6":"#F0572B";const b1=el("div","bub");const code=el("code",null,tx(c.post));b1.append(code);m1.append(a1,b1);
+    const m2=el("div","msg");const a2=el("span","ava");a2.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none"><path d="M4 11.5 12 5l8 6.5M6 10.5V19h12v-8.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';a2.style.background="linear-gradient(145deg,#2D6BF7,#18CDB8)";
+    const b2=el("div","bub atria");const nm=el("b",null,"Atria ");nm.style.fontSize=".76rem";const ty=el("span","typing");ty.innerHTML="<i></i><i></i><i></i>";b2.append(nm,ty);m2.append(a2,b2);
+    d.append(m1,m2,el("div","rule",tx(c.rule)));box.append(d);
+    const show=()=>{b2.innerHTML="";b2.append(nm,document.createTextNode(tx(c.reply)));};
+    if(reduce)show();else setTimeout(show,900+ix*500);
+  });
+}
+
+/* ================= lists ================= */
+const tabState={rec:"email",act:"thread"};
+function renderTabs(boxSel,tabs,data,key,itemsSel,mk){
+  const box=$(boxSel);box.innerHTML="";
+  tabs.forEach(t=>{
+    const list=data.filter(x=>x.tab===t.k);const mine=ROLE==="all"?list.length:list.filter(x=>x.r.includes(ROLE)).length;
+    const b=el("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",tabState[key]===t.k);
+    const ic=el("span");ic.innerHTML=IC[t.ic];ic.style.cssText="width:16px;height:16px;display:inline-flex";
+    b.append(ic,document.createTextNode(tx(t.t)),el("span","ct",String(mine)));
+    b.onclick=()=>{tabState[key]=t.k;renderTabs(boxSel,tabs,data,key,itemsSel,mk);};box.append(b);
+  });
+  const items=$(itemsSel);items.innerHTML="";
+  const list=data.filter(x=>x.tab===tabState[key]);
+  list.sort((a,b)=>(ROLE==="all"?0:(b.r.includes(ROLE)-a.r.includes(ROLE))));
+  list.forEach(x=>items.append(mk(x)));
+}
+function people(x){const p=el("div","people");(x.r.length===ALLR.length?["all"]:x.r).forEach(r=>{p.append(el("span",r===ROLE?"hit":null,r==="all"?tx(T.all):roleName(r)));});return p;}
+function mark(node,x){if(ROLE!=="all"){if(x.r.includes(ROLE))node.classList.add("mine");else node.classList.add("dim");}return node;}
+function recItem(x){
+  const d=el("div","item");const ic=el("span","ic "+x.p);ic.innerHTML=IC[x.ic];
+  const mid=el("div");mid.style.minWidth="0";mid.append(el("h3",null,tx(x.t)),el("div","meta",tx(x.m)),el("div","desc",tx(x.d)));
+  d.append(ic,mid,people(x));return mark(d,x);
+}
+function actItem(x){
+  const d=el("div","item");const ic=el("span","ic "+x.p);ic.innerHTML=IC[x.ic];
+  const mid=el("div");mid.style.minWidth="0";mid.append(el("h3",null,tx(x.t)));
+  const ex=el("div","ex");const c=el("code",null,x.ex);const cb=el("button","copy",tx(T.copy));
+  cb.onclick=async()=>{try{await navigator.clipboard.writeText(x.ex);cb.textContent=tx(T.copied);setTimeout(()=>cb.textContent=tx(T.copy),1400);}catch(e){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);}};
+  ex.append(c,cb);mid.append(ex,el("div","desc",tx(x.d)));
+  d.append(ic,mid,people(x));return mark(d,x);
+}
+function renderDonts(){
+  const box=$("#dontitems");box.innerHTML="";
+  const list=[...DONTS].sort((a,b)=>(ROLE==="all"?0:(b.r.includes(ROLE)-a.r.includes(ROLE))));
+  list.forEach(x=>{const d=el("div","item");const ic=el("span","ic");ic.innerHTML=IC.stop;
+    const mid=el("div");mid.style.minWidth="0";mid.append(el("h3",null,tx(x.t)),el("div","why",tx(x.w)));
+    const ins=el("div","instead");ins.append(el("b",null,tx(T.instead)+" "),document.createTextNode(tx(x.i)));mid.append(ins);
+    d.append(ic,mid,people(x));box.append(mark(d,x));});
+}
+
+function renderAll(){applyText();renderRoles();renderWindows();renderFlow("ren");renderFlow("show");renderChanges();
+  renderTabs("#rectabs",REC_TABS,RECEIVE,"rec","#recitems",recItem);renderTabs("#acttabs",ACT_TABS,ACTIONS,"act","#actitems",actItem);renderDonts();renderQA();}
+
+$("#lang-en").onclick=()=>{LANG="en";try{localStorage.setItem("csg-lang","en")}catch(e){}renderAll();};
+$("#lang-zh").onclick=()=>{LANG="zh";try{localStorage.setItem("csg-lang","zh")}catch(e){}renderAll();};
+
+/* ================= knowledge for instant answers ================= */
+function kb(){
+  const L=[];
+  L.push("PEOPLE: "+ROLES.map(r=>r.en+" - "+r.d.en).join(" | "));
+  L.push("EARLY RENEWAL: "+T.renIntro.en+" Windows: "+WINDOWS.map(w=>"W"+w.n+" "+w.d.en+": credit "+(w.m?w.m+"x one month's renewal rent":"none")+", non-renewal reward $"+w.r).join("; ")+". "+RENFACTS.map(f=>f.t.en+": "+f.d.en).join(" "));
+  RENFLOW.forEach(s=>L.push("RENEWAL STEP "+s.t.en+" ("+s.w.en+"): "+s.b.en.join(" ")));
+  L.push("SHOWINGS: "+T.showIntro.en+" "+SHOWFACTS.map(f=>f.t.en+": "+f.d.en).join(" "));
+  SHOWFLOW.forEach(s=>L.push("SHOWING STEP "+s.t.en+" ("+s.w.en+"): "+s.b.en.join(" ")));
+  CHANGES.forEach(c=>L.push("CHANGE "+c.t.en+" (who: "+c.who.en+"). Example post: "+c.post.en+" Atria replies like: "+c.reply.en+" Rules: "+c.rule.en));
+  RECEIVE.forEach(x=>L.push("RECEIVE ["+x.tab+"] "+x.t.en+" — "+x.m.en+". "+x.d.en+" (for: "+x.r.join(", ")+")"));
+  ACTIONS.forEach(x=>L.push("ACTION ["+x.tab+"] "+x.t.en+" — example: "+x.ex+". "+x.d.en+" (who: "+x.r.join(", ")+")"));
+  DONTS.forEach(x=>L.push("DON'T: "+x.t.en+". Why: "+x.w.en+" Instead: "+x.i.en));
+  return L.join("\n");
+}
+
+/* ================= Q&A store ================= */
+let DB=null,USER=null,SAMPLE=null,MYID=null,CANWRITE=null,QA=[],QSTATE="loading",slowTimer=null;
+const SECS=["renewal","showing","receive","actions","donts"];
+const expanded={};let logFilter="all";
+function qaBoxes(){
+  document.querySelectorAll("[data-qa]").forEach(box=>{
+    const sec=box.dataset.qa;
+    if(!box.dataset.built){
+      box.dataset.built="1";
+      box.innerHTML=`<h3></h3><p class="sub"></p>
+      <form class="qaform"><textarea id="q-${sec}" maxlength="1200"></textarea>
+      <div class="qarow"><label for="who-${sec}"></label><select id="who-${sec}"></select>
+      <label for="ty-${sec}"></label><select id="ty-${sec}"></select>
+      <button class="ask" type="submit" id="ask-${sec}"></button></div>
+      <div class="qanote" id="note-${sec}" aria-live="polite"></div></form>
+      <div class="qalist" id="list-${sec}"></div>`;
+      box.querySelector("form").addEventListener("submit",e=>{e.preventDefault();ask(sec);});
+      box.querySelector("select[id^=who]").addEventListener("change",e=>{if(e.target.value){ROLE=e.target.value;try{localStorage.setItem("csg-role",ROLE)}catch(_){}renderAll();}});
+    }
+    const ic=IC.thread;box.querySelector("h3").innerHTML="";const s=el("span");s.innerHTML=ic;s.style.cssText="width:18px;height:18px;display:inline-flex;color:var(--blue)";
+    box.querySelector("h3").append(s,document.createTextNode(tx(T.qaTitle)+" · "+tx(T["sec_"+sec])));
+    box.querySelector(".sub").textContent=tx(T.qaSub);
+    box.querySelector("textarea").placeholder=tx(T.qaPh);
+    const who=box.querySelector("select[id^=who]"),cur=ROLE==="all"?"":ROLE;who.innerHTML="";
+    const o0=el("option",null,"—");o0.value="";who.append(o0);ROLES.forEach(r=>{const o=el("option",null,r[LANG]);o.value=r.k;who.append(o);});who.value=cur;
+    box.querySelector(`label[for=who-${sec}]`).textContent=tx(T.asking);
+    box.querySelector(`label[for=ty-${sec}]`).textContent=tx(T.type);
+    const ty=box.querySelector("select[id^=ty]"),tv=ty.value||"question";ty.innerHTML="";["question","issue","idea"].forEach(k=>{const o=el("option",null,tx(T["t_"+k]));o.value=k;ty.append(o);});ty.value=tv;
+    const btn=box.querySelector(".ask");btn.textContent=tx(T.askBtn);
+    const note=box.querySelector(".qanote");
+    if(!DB&&QSTATE==="none"){btn.disabled=true;note.textContent=tx(T.noStore);}
+    else if(CANWRITE===false){btn.disabled=true;note.textContent=tx(T.noWrite);}
+    else if(!box.dataset.busy){btn.disabled=false;if(note.dataset.k)note.textContent=tx(T[note.dataset.k]);}
+  });
+}
+function qItem(q,sec){
+  const d=el("div","qitem");const h=el("div","qh");
+  h.append(el("span","ty "+(q.atria?.tag||q.type||"question"),tx(T["t_"+(q.atria?.tag||q.type||"question")])));
+  if(q.atria?.tag&&q.atria.tag!==q.type)h.append(el("span",null,"("+tx(T.tagged)+")"));
+  const nm=el("b",null,roleName(q.asker)||"—");nm.style.color="var(--ink)";h.append(nm);
+  if(!sec)h.append(el("span",null,"· "+tx(T["sec_"+q.section])));
+  if(q.at){const dt=new Date(q.at);if(!isNaN(dt))h.append(el("span",null,"· "+dt.toLocaleString(LANG==="zh"?"zh-CN":"en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})));}
+  d.append(h,el("div","qq",q.q||""));
+  if(q.ai){const a=el("div","ans");a.append(el("span","al",tx(T.aiLabel)));a.append(document.createTextNode(q.ai));d.append(a);}
+  if(q.atria?.answer){const a=el("div","ans atria");a.append(el("span","al",tx(T.atriaLabel)));a.append(document.createTextNode(q.atria.answer));d.append(a);}
+  else{const p=el("div","meta",tx(T.pending));p.style.cssText="font-size:.74rem;color:var(--muted);margin-top:6px";d.append(p);}
+  return d;
+}
+function renderQA(){
+  qaBoxes();
+  SECS.forEach(sec=>{
+    const list=document.getElementById("list-"+sec);if(!list)return;list.innerHTML="";
+    if(QSTATE==="loading"){list.append(el("div","empty",tx(T.loadingQ)));return;}
+    if(QSTATE==="slow"&&!QA.length){list.append(el("div","empty",tx(T.slowQ)));return;}
+    const qs=QA.filter(q=>q.section===sec);
+    if(!qs.length){if(QSTATE!=="none")list.append(el("div","empty",tx(T.noQ)));return;}
+    const show=expanded[sec]?qs:qs.slice(0,3);show.forEach(q=>list.append(qItem(q,sec)));
+    if(qs.length>3){const b=el("button","more",tx(T[expanded[sec]?"showLess":"showAll"])+(expanded[sec]?"":" ("+qs.length+")"));b.onclick=()=>{expanded[sec]=!expanded[sec];renderQA();};list.append(b);}
+  });
+  const f=$("#logfilter");f.innerHTML="";
+  ["all","question","issue","idea"].forEach(k=>{const b=el("button","chip",k==="all"?tx(T.allTypes):tx(T["t_"+k]));b.setAttribute("aria-pressed",logFilter===k);b.onclick=()=>{logFilter=k;renderQA();};f.append(b);});
+  const log=$("#loglist");log.innerHTML="";
+  const all=QA.filter(q=>logFilter==="all"||(q.atria?.tag||q.type)===logFilter);
+  if(QSTATE==="loading")log.append(el("div","empty",tx(T.loadingQ)));
+  else if(QSTATE==="none")log.append(el("div","empty",tx(T.noStore)));
+  else if(!all.length)log.append(el("div","empty",tx(QSTATE==="slow"?T.slowQ:T.noQ)));
+  else all.forEach(q=>log.append(qItem(q,null)));
+}
+function setNote(sec,k,raw){const n=document.getElementById("note-"+sec);if(!n)return;n.dataset.k=k||"";n.textContent=raw??tx(T[k]);}
+async function ask(sec){
+  const ta=document.getElementById("q-"+sec),who=document.getElementById("who-"+sec).value,type=document.getElementById("ty-"+sec).value;
+  const q=ta.value.trim();if(!q)return;
+  if(!who){setNote(sec,"pickName");return;}
+  if(!DB||!MYID){setNote(sec,"noStore");return;}
+  const box=document.querySelector(`[data-qa="${sec}"]`),btn=document.getElementById("ask-"+sec);
+  box.dataset.busy="1";btn.disabled=true;setNote(sec,"thinking");
+  const qid="q"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const item={section:sec,q,type,asker:who,lang:LANG,at:new Date().toISOString()};
+  const ref=DB.doc("qa/"+MYID);
+  try{
+    const snap=await ref.get();
+    if(snap.exists)await ref.update({items:{[qid]:item}});else await ref.set({items:{[qid]:item}});
+    ta.value="";
+  }catch(e){delete box.dataset.busy;btn.disabled=false;setNote(sec,"saveFail");return;}
+  if(!SAMPLE){delete box.dataset.busy;btn.disabled=false;setNote(sec,"noAI");return;}
+  const instr="You answer Collab staff questions about two internal programs (Early Renewal Program 2027 and Showing Management 2027), using ONLY the guide below. "+
+    "Answer in "+(LANG==="zh"?"Simplified Chinese":"English")+", in plain words, 2 to 6 short sentences or a short list. Name the exact place to act (which Discord thread, email address or sheet) and the exact wording when the guide gives one. "+
+    "If the guide doesn't cover it, say so plainly and that Atria will follow up; never guess dates, amounts, rules or names. No markdown headings.\n\n"+
+    "The person asking: "+roleName(who)+". Section they asked from: "+T["sec_"+sec].en+". Type: "+type+".\n\nGUIDE:\n"+kb()+"\n\nQUESTION:\n"+q;
+  let text="";
+  try{
+    const r=await SAMPLE(instr,{cache:false,onText:({text:t})=>{text=t;setNote(sec,null,t.slice(0,140)+(t.length>140?"…":""));}});
+    text=r.text||text;
+    await ref.update({items:{[qid]:{ai:text}}});
+    setNote(sec,"saved");
+  }catch(e){
+    if(e&&e.code==="not_granted"){SAMPLE=null;setNote(sec,"noAI");}else setNote(sec,"aiFail");
+  }finally{delete box.dataset.busy;btn.disabled=false;}
+}
+async function initStore(){
+  renderQA();
+  const c=window.claude;
+  if(!c||!c.use){QSTATE="none";renderQA();return;}
+  const [db,user,sample]=await Promise.all([c.use("db").catch(()=>null),c.use("user").catch(()=>null),c.use("sample").catch(()=>null)]);
+  DB=db;USER=user;SAMPLE=sample;
+  if(!DB){QSTATE="none";renderQA();return;}
+  try{MYID=USER?await USER.id():null;}catch(e){MYID=null;}
+  try{const w=USER?await USER.can("data.write"):null;CANWRITE=(w===false)?false:true;}catch(e){CANWRITE=true;}
+  if(!MYID)CANWRITE=false;
+  if(ROLE==="all"&&USER){try{const me=await USER.me();const first=(me.name||"").trim().split(/\s+/)[0].toLowerCase();const hit=ROLES.find(r=>r.k===first);if(hit){ROLE=hit.k;try{localStorage.setItem("csg-role",ROLE)}catch(e){}renderAll();}}catch(e){}}
+  slowTimer=setTimeout(()=>{if(QSTATE==="loading"){QSTATE="slow";renderQA();}},10000);
+  DB.collection("qa").onSnapshot(snap=>{
+    const out=[];
+    snap.docs.forEach(d=>{const items=(d.data()||{}).items||{};Object.keys(items).forEach(k=>{const it=items[k];if(it&&typeof it==="object"&&typeof it.q==="string"&&SECS.includes(it.section))out.push(Object.assign({id:k,uid:d.id},it));});});
+    out.sort((a,b)=>String(b.at||"").localeCompare(String(a.at||"")));
+    QA=out;
+    if(!snap.metadata.fromCache){clearTimeout(slowTimer);QSTATE="ok";}else if(QSTATE==="loading")QSTATE="ok";
+    renderQA();
+  },err=>{clearTimeout(slowTimer);QSTATE="slow";renderQA();});
+}
+
+renderAll();startFlows();initStore();
+})();
+</script>
+
+</body></html>
